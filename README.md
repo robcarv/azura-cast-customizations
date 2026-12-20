@@ -1,7 +1,7 @@
 # AzuraCast Customizations
 
 Visual and functional customizations for the AzuraCast public page.
-Designed for **Dublin Calling** radio station, running on Raspberry Pi 5 with Docker.
+Designed for **Dublin Calling** radio station, running on VM400 (Proxmox VE, Docker).
 
 > **Public repo:** [github.com/robcarv/azura-cast-customizations](https://github.com/robcarv/azura-cast-customizations)
 
@@ -50,7 +50,7 @@ Request a song: https://t.me/Siteschanges_bot
 ## Related Projects
 
 - [dashy-homelab](https://github.com/robcarv/dashy-homelab) - Dashboard with all homelab services
-- [news_colletector](https://github.com/robcarv/news_colletector) - RSS news collector with TTS
+- `news_colletector` (private) - RSS news collector with TTS
 
 ## License
 
