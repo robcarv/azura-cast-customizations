@@ -359,9 +359,12 @@ document.addEventListener('DOMContentLoaded', function() {
             });
             historyEl.innerHTML = historyHTML;
         }
-        if (data.now_playing && data.now_playing.song && data.now_playing.song.art) {
-            setBackdrop(data.now_playing.song.art);
-            accentFromArt(data.now_playing.song.art);
+        if (data.now_playing && data.now_playing.song) {
+            updateArtist(data.now_playing.song.artist);
+            if (data.now_playing.song.art) {
+                setBackdrop(data.now_playing.song.art);
+                accentFromArt(data.now_playing.song.art);
+            }
         }
     }
 
@@ -496,4 +499,115 @@ document.addEventListener('DOMContentLoaded', function() {
         fabContainer.appendChild(mainBtn);
         document.body.appendChild(fabContainer);
     }
+
+    // 11. CARTAO DO ARTISTA (lateral esquerda) — Wikipedia (CORS) + links Last.fm
+    const artistCardEl = document.createElement('aside');
+    artistCardEl.className = 'dc-artist';
+    artistCardEl.id = 'dc-artist';
+    artistCardEl.setAttribute('aria-live', 'polite');
+    artistCardEl.innerHTML = `
+        <div class="dc-artist-title">Now playing</div>
+        <div class="dc-artist-name" id="dc-artist-name"></div>
+        <div class="dc-artist-bio" id="dc-artist-bio"></div>
+        <div class="dc-artist-links" id="dc-artist-links"></div>`;
+    document.body.appendChild(artistCardEl);
+
+    const artistState = { current: '', token: 0 };
+    const wikiCache = {
+        get: (k) => { try { return JSON.parse(localStorage.getItem('dc_wiki_v2_' + k) || 'null'); } catch (e) { return null; } },
+        set: (k, v) => { try { localStorage.setItem('dc_wiki_' + k, JSON.stringify(v)); } catch (e) {} }
+    };
+    const lastfmUrl = (a) => 'https://www.last.fm/music/' + encodeURIComponent(a).replace(/%20/g, '+');
+
+    async function wikiSummary(title) {
+        const r = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}?redirect=true`, { signal: AbortSignal.timeout(6000) });
+        if (!r.ok) return null;
+        const d = await r.json();
+        if (!d || d.type === 'disambiguation' || !d.extract || d.type === 'no-extract') return null;
+        return {
+            desc: d.description || '', extract: d.extract, title: d.title,
+            url: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(d.title))
+        };
+    }
+
+    const MUSIC_RE = /(band|musician|singer|songwriter|guitarist|composer|\bDJ\b|record producer|duo|trio|group|orchestra|vocalist|rock|pop|punk|indie|metal|jazz|hip[- ]hop|record label)/i;
+    const normTitle = (t) => (t || '').toLowerCase().replace(/\s*\(.*?\)\s*/g, ' ').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    function titleMatches(title, artist) {
+        const t = normTitle(title), a = normTitle(artist);
+        return !!a && (t === a || t === a + ' band' || t === a + ' musician' || t.startsWith(a + ' '));
+    }
+    function isMusic(info, artist) {
+        if (!info) return false;
+        if (artist && info.title && !titleMatches(info.title, artist)) return false;
+        return MUSIC_RE.test((info.desc || '')) || MUSIC_RE.test((info.extract || '').slice(0, 220));
+    }
+
+    async function wikiTitles(q) {
+        try {
+            const r = await fetch(`https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=search&srlimit=3&srnamespace=0&srsearch=${encodeURIComponent(q)}`, { signal: AbortSignal.timeout(6000) });
+            if (!r.ok) return [];
+            const d = await r.json();
+            return (((d.query || {}).search) || []).map(x => x.title).filter(t => t && !/discography|list of|awards|bibliography|filmography|songs/i.test(t));
+        } catch (e) { return []; }
+    }
+
+    async function wikiArtistInfo(artist) {
+        // 1) pagina com o nome exato
+        let direct = null;
+        try { direct = await wikiSummary(artist); } catch (e) {}
+        if (isMusic(direct, artist)) return direct;        // ex: "John Peel" -> DJ; "Bearsuit" -> banda
+        // 2) busca com contexto musical (pagina exata pode ser outra coisa: "LOCUS" = sistema operacional)
+        const tried = new Set(direct ? [direct.title] : []);
+        for (const q of [artist + ' band', artist + ' musician', artist + ' singer', artist + ' rapper']) {
+            const titles = await wikiTitles(q);
+            for (const t of titles) {
+                if (tried.has(t)) continue;
+                tried.add(t);
+                let sum = null;
+                try { sum = await wikiSummary(t); } catch (e) {}
+                if (isMusic(sum, artist)) return sum;
+            }
+        }
+        return null;
+    }
+
+    async function getArtistInfo(artist) {
+        const key = artist.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 120);
+        const cached = wikiCache.get(key);
+        if (cached && Date.now() - cached.t < 24 * 3600 * 1000 && (cached.info === null || isMusic(cached.info, artist))) return cached.info;
+        let info = null;
+        try { info = await wikiArtistInfo(artist); } catch (e) {}
+        wikiCache.set(key, { t: Date.now(), info });
+        return info;
+    }
+
+    function renderArtist(name, info) {
+        const nameEl = document.getElementById('dc-artist-name');
+        const bio = document.getElementById('dc-artist-bio');
+        const links = document.getElementById('dc-artist-links');
+        if (!nameEl || !bio || !links) return;
+        nameEl.textContent = name;
+        if (info && info.extract) {
+            const text = (info.desc ? info.desc + ' — ' : '') + info.extract;
+            bio.textContent = text.length > 240 ? text.slice(0, 237).replace(/\s+\S*$/, '') + '…' : text;
+        } else {
+            bio.textContent = 'No biography found — open the artist on Last.fm.';
+        }
+        links.innerHTML =
+            `<a href="${lastfmUrl(name)}" target="_blank" rel="noopener">Last.fm <span aria-hidden="true">&#8599;</span></a>` +
+            (info && info.url ? `<a href="${info.url}" target="_blank" rel="noopener">Wikipedia <span aria-hidden="true">&#8599;</span></a>` : '');
+    }
+
+    async function updateArtist(name) {
+        name = (name || '').trim();
+        if (!name || name === artistState.current) return;
+        artistState.current = name;
+        renderArtist(name, null);      // nome + link do Last.fm na hora
+        artistCardEl.classList.add('on');
+        const token = ++artistState.token;
+        const info = await getArtistInfo(name);
+        if (token !== artistState.token) return;   // trocou de musica no meio
+        renderArtist(name, info);
+    }
+
 });

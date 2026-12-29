@@ -1,5 +1,19 @@
 # Histórico de Versões
 
+## v5.1 - Dec 2026
+### Adicionado
+- Cartao do artista na lateral esquerda (>=1280px): nome do artista tocando + biografia
+  curta da Wikipedia (CORS, REST summary com fallback de busca musical) + linha de links
+  fina para Last.fm (sempre) e Wikipedia (quando ha pagina)
+- Cache de 24h em localStorage por artista; filtro de paginas nao musicais (so aceita
+  titulo que bate com o artista e descricao/extrato com termo musical)
+- `main#main` com padding esquerdo reservado (236px + 52px) para o cartao
+
+### Notas
+- A API do Last.fm esta respondendo 403 (exige assinatura Pro) — o enriquecimento por
+  Last.fm no portfolio/Telegram esta desligado por flag; por isso a pagina usa Wikipedia
+  para dados e o site do Last.fm apenas como link.
+
 ## v5.0 - Dec 2026
 ### Adicionado
 - Redesign completo da página pública (modelo de rádio moderna): topbar fixa (marca,

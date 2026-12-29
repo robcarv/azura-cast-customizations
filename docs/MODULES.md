@@ -26,6 +26,8 @@ const CONFIG = {
 | 9 | Now playing / weather | `renderNp(data)` renders listeners, Playing Next, history, sets backdrop + accent. Listens to `document`'s `now-playing` event (`event.detail` = the now-playing object); `fetchNp()` is a 60s watchdog used only after 45s without events. `accentFromArt(url)` samples the cover on a 24x24 canvas, skipping grey/white buckets. `getFullWeather()` adds `daily=sunrise,sunset`, reverse-geocodes the city, updates topbar + sidebar, every 5 min. |
 | 10 | FAB mobile | Floating "+" menu with like/share/WhatsApp/Instagram/PIX/Revolut; PIX/Revolut open the sheet. |
 
+| 11 | Artist card (left) | `#dc-artist` builds the floating card shown on >=1280px: artist name from `renderNp`, short bio via Wikipedia REST summary (`wikiSummary`) with a music-context search fallback (`wikiArtistInfo`), 24h `localStorage` cache keyed as `dc_wiki_v2_*`, and a thin links row to Last.fm (`https://www.last.fm/music/<artist>`) and Wikipedia when a page was found. Only accepts pages whose title matches the artist and whose description/extract contains a music term. |
+
 ## Hooks other code relies on
 
 - `document.addEventListener('now-playing', e => ...)` — fed by the AzuraCast Vue player.
@@ -34,7 +36,8 @@ const CONFIG = {
 - DOM ids used by tests/automation: `#listener-count`, `#weather-text`, `#dc-clock`,
   `#donation-qr`, `#donation-badge`, `#donation-label`, `#donation-copy-btn`, `#pix-sheet`,
   `#sheet-qr`, `#sheet-badge`, `#sheet-label`, `#sheet-copy-btn`, `#history-container`,
-  `#next-song-container`, `#next-song-text`, `#ticker-content`, `#fab-container`.
+  `#next-song-container`, `#next-song-text`, `#ticker-content`, `#fab-container`,
+  `#dc-artist`, `#dc-artist-name`, `#dc-artist-bio`, `#dc-artist-links`.
 
 ## Regenerating the embedded QRs
 
