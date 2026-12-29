@@ -7,8 +7,8 @@ document.addEventListener('DOMContentLoaded', function() {
         telegram: '<i class="fa-brands fa-telegram"></i>',
         heart: '<i class="fa-solid fa-heart"></i>',
         share: '<i class="fa-solid fa-share-nodes"></i>',
-        pix: '<img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIyLjA2NTIgNi42ODE0N0wxOS4zMzc4IDMuOTU0MDVDMTguNzY0IDMuMzgwMzEgMTguNzY0IDIuNDUwMTMgMTkuMzM3OCAxLjg3NjM5TDIwLjIzNiAwLjk3ODE1OUMyMS41NDA1IDIuMjgyNjMgMjIuMTkyNyAzLjk4MzUxIDIyLjE5MjcgNS42ODQ0MUMyMi4xOTI3IDcuMzg1MyAyMS41NDA1IDkuMDg2MTggMjAuMjM2IDEwLjM5MDdMMTkuMzM3OCA5LjQ5MjQyQzE4Ljc2NCA4LjkxODY4IDE4Ljc2NCA3Ljk4ODUgMTkuMzM3OCA3LjQxNDc2TDIyLjA2NTIgNC42ODczM0wyMi4wNjUyIDYuNjgxNDdaTTE0LjUyNzMgMTEuMzY5TDE3LjI1NDcgOC42NDE1N0MxNy44Mjg0IDguMDY3ODMgMTguNzU4NiA4LjA2NzgzIDE5LjMzMjMgOC42NDE1N0wyMC4yMzA2IDkuNTM5OEwxNS40MjU1IDE0LjM0NDhMMTAuNjIwNSA5LjUzOThMMTEuNTE4NyA4LjY0MTU3QzEyLjA5MjUgOC4wNjc4MyAxMy4wMjI2IDguMDY3ODMgMTMuNTk2NCA4LjY0MTU3TDE2LjMyMzggMTEuMzY5SDE0LjUyNzNaTTkuNTQ4NSAxMC42MTEyQzguOTc0NzUgMTEuMTg1IDguMDQ0NTcgMTEuMTg1IDcuNDcwODMgMTAuNjExMkw0Ljc0MzQgNy44ODM4NEg2LjczNzUzTDkuNDY0OTYgMTAuNjExMkMxMC4wMzg3IDExLjE4NSAxMC45Njg5IDExLjE4NSAxMS41NDI2IDEwLjYxMTJMMTQuMjcgNy44ODM4NEgxNi4yNjQyTDEzLjUzNjcgMTAuNjExMkMxMi40MzU3IDExLjcxMjIgMTIuNDM1NyAxMy40OTc1IDEzLjUzNjcgMTQuNTk4NUwxNy45ODMgMTkuMDQ0OEwxNy4wODQ3IDE5Ljk0M0MxNi41MTEgMjAuNTE2OCAxNS41ODA4IDIwLjUxNjggMTUuMDA3IDE5Ljk0M0wxMi4yNzk2IDE3LjIxNTZWMTkuMjA5N0wxNS4wMDcgMjEuOTM3MkMxNS41ODA4IDIyLjUxMDkgMTYuNTExIDIyLjUxMDkgMTcuMDg0NyAyMS45MzcyTDE3Ljk4MyAyMS4wMzg5TDE5LjA4NTUgMjIuMTQxNEMxNy4xMzAxIDI0LjA5NjggMTMuOTYwNSAyNC4wOTY4IDEyLjAwNTEgMjIuMTQxNEw3LjU1ODgzIDE3LjY5NTFMMy4xMTI1OCAyMi4xNDE0QzEuMTU3MiAyNC4wOTY4IC0yLjAxMjQxIDI0LjA5NjggLTMuOTY3NzggMjIuMTQxNEwxLjk4MTM0IDE2LjE5MjNMLTMuOTY3NzggMTAuMjQzMkMtMi4wMTI0MSA4LjI4NzggLTIuMDEyNDEgNS4xMTgyNCAtMy45Njc3OCAzLjE2Mjg3TDEuOTgxMzQgLTIuNzg2MjFMNy45MzA0NSAzLjE2Mjg3QzkuODg1ODIgMS4yMDc1IDEzLjA1NTQgMS4yMDc1IDE1LjAxMDggMy4xNjI4N0wyMC45NTk5IC0yLjc4NjIxQzIyLjkxNTMgLTAuODMwODM5IDI2LjA4NDkgLTAuODMwODM5IDI4LjA0MDIgLTIuNzg2MjFMMjIuMDkxMSAzLjE2Mjg3QzI0LjA0NjUgNS4xMTgyNCAyNC4wNDY1IDguMjg3OCAyMi4wOTExIDEwLjI0MzJMMjguMDQwMiAxNi4xOTIzQzI2LjA4NDkgMTguMTQ3NiAyMi45MTUzIDE4LjE0NzYgMjAuOTU5OSAxNi4xOTIzTDE1LjAxMDggMjIuMTQxNEwxMC41NjQ2IDE3LjY5NTFMMTMuMjkyIDE0Ljk2NzdDMTMuODY1NyAxNC4zOTM5IDEzLjg2NTcgMTMuNDYzNyAxMy4yOTIgMTQuOTY3N0wxMC41NjQ2IDE3LjY5NTFMNi4xMTgzMyAxMy4yNDg4TDguODQ1NzYgMTAuNTIxNEM5LjQxOTUgOS45NDc2NiA5LjQxOTUgOS4wMTc0OCA4Ljg0NTc2IDguNDQzNzRMNi4xMTgzMyA1LjcxNjMxTDEuNjcyMDggMTAuMTYyNkMtMC4yODMyOTIgMTIuMTE3OSAtMC4yODMyOTIgMTUuMjg3NSAxLjY3MjA4IDE3LjI0MjlMMi41NzAzMSAxOC4xNDExQzMuMTQ0MDYgMTguNzE0OSA0LjA3NDI0IDE4LjcxNDkgNC42NDc5OCAxOC4xNDExTDcuMzc1NDEgMTUuNDEzN1YxNy40MDc4TDQuNjQ3OTggMjAuMTM1MkM0LjA3NDI0IDIwLjcwOSAzLjE0NDA2IDIwLjcwOSAyLjU3MDMxIDIwLjEzNTJMMS42NzIwOCAxOS4yMzdMMC41Njk1NjMgMjAuMzM5NUMtMS4zODU4MSAxOC4zODQxIC0xLjM4NTgxIDE1LjIxNDYgMC41Njk1NjMgMTMuMjU5Mkw1LjAxNTgxIDguODEyOTZMMC41Njk1NjMgNC4zNjY3MUMtMS4zODU4MSAyLjQxMTM0IC0xLjM4NTgxIC0wLjc1ODIxNCAwLjU2OTU2MyAtMi43MTM1OUwxLjY3MjA4IC0xLjYxMTA3QzIuMjQ1ODMgLTEuMDM3MzMgMy4xNzYwMSAtMS4wMzczMyAzLjc0OTc1IC0xLjYxMTA3TDYuNDc3MTggLTQuMzM4NVYtMi4zNDQzN0wzLjc0OTc1IDAuMzgzMDU3QzMuMTc2MDEgMC45NTY4IDIuMjQ1ODMgMC45NTY4IDEuNjcyMDggMC4zODMwNTdMMC43NzM4NTUgLTAuNTE1MTc1QzAuMTk1MDg4IDAuMDYzNTYzMyAtMC4xMjI0MjYgMC44NDk1OTIgLTAuMTIyNDI2IDEuNjY4NkMtMC4xMjI0MjYgMi40ODc2MSAwLjE5NTA4OCAzLjI3MzY0IDAuNzczODU1IDMuODUyMzhMNS4yMjAxIDguMjk4NjNMOS42NjYzNSAzLjg1MjM4TDguNzY4MTIgMi45NTQxNUM4LjE5NDM4IDIuMzgwNCA3LjI2NDE5IDIuMzgwNCA2LjY5MDQ1IDIuOTU0MTVMMy45NjMwMiA1LjY4MTU4SDEuOTY4ODlMNC42OTYzMiAyLjk1NDE1QzUuMjcwMDYgMi4zODA0IDYuMjAwMjUgMi4zODA0IDYuNzczOTkgMi45NTQxNUw3LjY3MjIyIDMuODUyMzhDOC4yNTA5OSAzLjI3MzY0IDkuMDM3MDIgMi45NTYxMyA5Ljg1NjAzIDIuOTU2MTNDMTAuNjc1IDIuOTU2MTMgMTEuNDYxMSAzLjI3MzY0IDEyLjAzOTggMy44NTIzOEwxNC43NjcyIDEuMTI0OTZIMTIuNzczMUwxNS41MDA1IDMuODUyMzhDMTYuMDc0MyA0LjQyNjEyIDE3LjAwNDUgNC40MjYxMiAxNy41NzgyIDMuODUyMzhMMTguNDc2NCAyLjk1NDE1QzE5LjA1NSIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9zdmc+" class="img-icon">',
-        revolut: '<img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTMuMiA1aDExLjZMMTIgMTAuOEg2TDMuMiA1em0xNy42IDE0SDkuMmwyLjgtNS44aDZsMi44IDUuOHpNMTIgMTEuMmwyLjgtNS44aDZMMTIgMjRWMTEuMnoiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvc3ZnPg==" class="img-icon">'
+        pix: '<img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIHJvbGU9ImltZyIgdmlld0JveD0iMCAwIDI0IDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik01LjI4MyAxOC4zNmEzLjUwNSAzLjUwNSAwIDAgMCAyLjQ5My0xLjAzMmwzLjYtMy42YS42ODQuNjg0IDAgMCAxIC45NDYgMGwzLjYxMyAzLjYxM2EzLjUwNCAzLjUwNCAwIDAgMCAyLjQ5MyAxLjAzMmguNzFsLTQuNTYgNC41NmEzLjY0NyAzLjY0NyAwIDAgMS01LjE1NiAwTDQuODUgMTguMzZaTTE4LjQyOCA1LjYyN2EzLjUwNSAzLjUwNSAwIDAgMC0yLjQ5MyAxLjAzMmwtMy42MTMgMy42MTRhLjY3LjY3IDAgMCAxLS45NDYgMGwtMy42LTMuNkEzLjUwNSAzLjUwNSAwIDAgMCA1LjI4MyA1LjY0aC0uNDM0bDQuNTczLTQuNTcyYTMuNjQ2IDMuNjQ2IDAgMCAxIDUuMTU2IDBsNC41NTkgNC41NTlaTTEuMDY4IDkuNDIyIDMuNzkgNi42OTloMS40OTJhMi40ODMgMi40ODMgMCAwIDEgMS43NDQuNzIybDMuNiAzLjZhMS43MyAxLjczIDAgMCAwIDIuNDQzIDBsMy42MTQtMy42MTNhMi40ODIgMi40ODIgMCAwIDEgMS43NDQtLjcyM2gxLjc2N2wyLjczNyAyLjczN2EzLjY0NiAzLjY0NiAwIDAgMSAwIDUuMTU2bC0yLjczNiAyLjczNmgtMS43NjhhMi40ODIgMi40ODIgMCAwIDEtMS43NDQtLjcyMmwtMy42MTMtMy42MTNhMS43NyAxLjc3IDAgMCAwLTIuNDQ0IDBsLTMuNiAzLjZhMi40ODMgMi40ODMgMCAwIDEtMS43NDQuNzIySDMuNzkxbC0yLjcyMy0yLjcyM2EzLjY0NiAzLjY0NiAwIDAgMSAwLTUuMTU2Ii8+PC9zdmc+" class="img-icon" alt="PIX">',
+        revolut: '<img src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIHJvbGU9ImltZyIgdmlld0JveD0iMCAwIDI0IDI0IiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxwYXRoIGQ9Ik0yMC45MTMzIDYuOTU2NkMyMC45MTMzIDMuMTIwOCAxNy43ODk4IDAgMTMuOTUwMyAwSDIuNDI0djMuODYwNWgxMC45NzgyYzEuNzM3NiAwIDMuMTc3IDEuMzY1MSAzLjIwODcgMy4wNDMuMDE2Ljg0LS4yOTk0IDEuNjMzLS44ODc4IDIuMjMyNC0uNTg4Ni41OTk4LTEuMzc1LjkzMDMtMi4yMTQ0LjkzMDNIOS4yMzIyYS4yNzU2LjI3NTYgMCAwIDAtLjI3NTUuMjc1MnYzLjQzMWMwIC4wNTg1LjAxOC4xMTQyLjA1Mi4xNjEyTDE2LjI2NDYgMjRoNS4zMTE0bC03LjI3MjctMTAuMDk0YzMuNjYyNS0uMTgzOCA2LjYxLTMuMjYxMiA2LjYxLTYuOTQ5NHpNNi44OTQzIDUuOTIyOUgyLjQyNFYyNGg0LjQ3MDR6Ii8+PC9zdmc+" class="img-icon" alt="Revolut">'
     };
 
     // 2. CONFIGURAÇÃO
@@ -25,7 +25,8 @@ document.addEventListener('DOMContentLoaded', function() {
         qr_rev: 'data:image/png;base64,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'
     };
 
-    let currentDonationData = CONFIG.pix_key; 
+    let currentDonationData = CONFIG.pix_key;
+    const escHtml = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     let currentDonationType = 'pix';
 
     // toast simples (substitui alert())
@@ -93,23 +94,62 @@ document.addEventListener('DOMContentLoaded', function() {
     tickClock();
     setInterval(tickClock, 15000);
 
-    // 4. MODAL DE INSTRUÇÕES E COACH MARK
+    // 4. MODAL "HOW TO PAY" E COACH MARK
     if(!document.getElementById('guide-overlay')) {
         const overlay = document.createElement('div');
         overlay.id = 'guide-overlay';
         overlay.innerHTML = `
             <div class="guide-card">
-                <div class="guide-title">How to Support?</div>
-                <div class="guide-steps">
-                    <div class="guide-step"><div class="step-num">1</div><div class="step-text">Click to Copy the Key/Link.</div></div>
-                    <div class="guide-step"><div class="step-num">2</div><div class="step-text">Open your App (Revolut or Bank).</div></div>
-                    <div class="guide-step"><div class="step-num">3</div><div class="step-text">Paste into "Pix Copy & Paste" or Browser.</div></div>
+                <div class="guide-title">How to support</div>
+                <div class="guide-tabs" role="tablist">
+                    <button type="button" class="guide-tab active" data-gtype="pix" onclick="guideTab('pix')">${ICONS.pix} PIX</button>
+                    <button type="button" class="guide-tab" data-gtype="revolut" onclick="guideTab('revolut')">${ICONS.revolut} Revolut</button>
                 </div>
-                <button class="guide-close" onclick="closeGuide()">Got it!</button>
+                <div class="guide-steps" id="guide-steps"></div>
+                <div class="guide-actions" id="guide-actions"></div>
+                <button class="guide-close" onclick="closeGuide()">Close</button>
             </div>
         `;
+        overlay.addEventListener('click', (e) => { if (e.target === overlay) window.closeGuide(); });
         document.body.appendChild(overlay);
     }
+
+    const GUIDE_STEPS = {
+        pix: [
+            'Open your bank app and choose Pix (QR code or "Pix copia e cola").',
+            'Scan the QR code or tap "Copy PIX key" below.',
+            'Paste the key, check the amount and confirm — done.'
+        ],
+        revolut: [
+            'Open Revolut on your phone (or revolut.com).',
+            'Scan the QR code or open revolut.me/' + CONFIG.revolut_user + '.',
+            'Pick the amount and send — that is it.'
+        ]
+    };
+    window.guideTab = function(type) {
+        const t = type === 'revolut' ? 'revolut' : 'pix';
+        const steps = GUIDE_STEPS[t];
+        const box = document.getElementById('guide-steps');
+        const act = document.getElementById('guide-actions');
+        if (box) box.innerHTML = steps.map((s, i) => `<div class="guide-step"><div class="step-num">${i + 1}</div><div class="step-text">${escHtml(s)}</div></div>`).join('');
+        if (act) act.innerHTML = (t === 'pix')
+            ? `<button type="button" class="guide-action" onclick="guideCopy()">Copy PIX key</button>`
+            : `<a class="guide-action" href="https://revolut.me/${encodeURIComponent(CONFIG.revolut_user)}" target="_blank" rel="noopener">Open Revolut &nbsp;${'&#8599;'}</a>`;
+        document.querySelectorAll('.guide-tab').forEach(bt => bt.classList.toggle('active', bt.dataset.gtype === t));
+        currentDonationType = t;
+    };
+    window.guideCopy = function() {
+        currentDonationType = 'pix';
+        currentDonationData = CONFIG.pix_key;
+        window.copyDonation();
+    };
+    window.openHowTo = function() {
+        const ov = document.getElementById('guide-overlay');
+        if (!ov) return;
+        window.guideTab(currentDonationType || 'pix');
+        ov.classList.add('active');
+    };
+    window.closeGuide = function() { const ov = document.getElementById('guide-overlay'); if (ov) ov.classList.remove('active'); };
 
     if(!document.getElementById('coach-mark')) {
         const coach = document.createElement('div');
@@ -193,7 +233,9 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="pix-label" id="donation-label">Scan with your bank app</div>
                     <button type="button" class="pix-copy" id="donation-copy-btn" onclick="copyDonation()">Copy PIX key</button>
+                    <button type="button" class="pix-howto" onclick="openHowTo()">How to pay? See the 3 steps</button>
                     <div class="pix-note">PIX copia e cola · Revolut tag</div>
+                    <div class="pix-nudge" aria-hidden="true">Support us &middot; PIX or Revolut</div>
                 </div>
             </div>
             <div>
@@ -213,7 +255,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const b = document.getElementById(id);
             if (!b) return;
             b.className = isPix ? 'pix-badge' : 'pix-badge rev';
-            b.innerHTML = isPix ? ICONS.pix : 'R';
+            b.innerHTML = isPix ? ICONS.pix : ICONS.revolut;
         });
         ['donation-label', 'sheet-label'].forEach(id => { const l = document.getElementById(id); if (l) l.textContent = isPix ? 'Scan with your bank app' : 'Scan or open Revolut'; });
         ['donation-copy-btn', 'sheet-copy-btn'].forEach(id => { const bt = document.getElementById(id); if (bt) bt.textContent = isPix ? 'Copy PIX key' : 'Copy Revolut link'; });
@@ -249,6 +291,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     </div>
                     <div class="pix-label" id="sheet-label">Scan with your bank app</div>
                     <button type="button" class="pix-copy" id="sheet-copy-btn" onclick="copyDonation()">Copy PIX key</button>
+                    <button type="button" class="pix-howto" onclick="openHowTo()">How to pay? See the 3 steps</button>
                     <div class="pix-note">PIX copia e cola · Revolut tag</div>
                 </div>
             </div>`;
@@ -667,7 +710,6 @@ document.addEventListener('DOMContentLoaded', function() {
 
     const fmtK = (n) => n == null ? '' : (n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(n));
     // dados vem de APIs externas (Wikipedia/Wikidata): escapa texto e so aceita url http(s)
-    const escHtml = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const safeUrl = (u) => { try { const x = new URL(u, location.href); return (x.protocol === 'https:' || x.protocol === 'http:') ? x.href : null; } catch (e) { return null; } };
 
     function renderArtist(name, data) {
@@ -726,5 +768,24 @@ document.addEventListener('DOMContentLoaded', function() {
         if (token !== artistState.token) return;
         renderArtist(name, data);
     }
+
+
+    // 12. NUDGE DISCRETO DE APOIO (pagina parada / sem tocar)
+    const nudgeState = { lastActivity: Date.now(), shown: false };
+    function isPlaying() {
+        const b = document.querySelector('.radio-control-play-button');
+        return !!b && (b.getAttribute('aria-label') === 'Stop' || b.getAttribute('title') === 'Stop');
+    }
+    function setNudge(on) {
+        if (nudgeState.shown === on) return;
+        nudgeState.shown = on;
+        document.querySelectorAll('.pix-card, #fab-container').forEach(el => el.classList.toggle('nudge', on));
+    }
+    ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(ev =>
+        window.addEventListener(ev, () => { nudgeState.lastActivity = Date.now(); setNudge(false); }, { passive: true }));
+    setInterval(() => {
+        if (isPlaying()) { setNudge(false); return; }
+        setNudge(Date.now() - nudgeState.lastActivity > 30000);
+    }, 5000);
 
 });

@@ -13,7 +13,7 @@ customization.
 
 ---
 
-## Current version — v5.3 (Dec 2026)
+## Current version — v5.4 (Dec 2026)
 
 ### Layout
 - Fixed **topbar**: station mark + ON AIR dot, listener count, weather, Dublin clock.
@@ -44,11 +44,17 @@ customization.
   ignored) and falls back to the time-of-day accent.
 
 ### PIX & Revolut
-- White card with segmented tabs, 188px QR box and a round **PIX badge** in the centre.
+- White card with segmented tabs (official Pix / Revolut icons), 188px QR box and a round
+  PIX badge in the centre.
 - QRs are **base64 PNGs embedded in the JS** (`CONFIG.qr_pix` / `CONFIG.qr_rev`) — no
   third-party QR service. The same images live in `assets/qr_pix.png` and
   `assets/qr_revolut.png`.
 - "Copy PIX key" / "Copy Revolut link" button + toast feedback.
+- "How to pay? See the 3 steps" opens a modal with PIX/Revolut tabs, numbered steps and a
+  direct action (copy key or open Revolut).
+- Idle nudge: when the player is not playing and there is no interaction for 30s, the card
+  gently pulses and shows "Support us · PIX or Revolut" (the FAB pulses on mobile); it
+  clears on any interaction or play.
 
 ### Under the hood
 - `now-playing` data comes from the player's own `CustomEvent("now-playing")` (no polling);

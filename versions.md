@@ -1,5 +1,14 @@
 # Histórico de Versões
 
+## v5.4 - Dec 2026
+### Adicionado
+- "Support Us": icones oficiais do Pix (Simple Icons) e Revolut no cartao, abas, badge do QR e FAB
+- Botao "How to pay? See the 3 steps" nos dois cartoes (sidebar e sheet mobile) abrindo um modal
+  com abas PIX / Revolut, passos 1-2-3 e acao direta ("Copy PIX key" ou "Open Revolut")
+- Nudge discreto quando a pagina fica parada/sem tocar por 30s: o cartao PIX pulsa (borda e
+  badge) e mostra o chip "Support us · PIX or Revolut"; no mobile o FAB pulsa; some ao
+  interagir ou ao dar play
+
 ## v5.3 - Dec 2026
 ### Alterado
 - "Now playing" do artista virou um BANNER acima do player (861px de largura, alinhado com o

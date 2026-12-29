@@ -274,6 +274,63 @@ main#main {
 .pix-copy:active { transform: scale(0.985); }
 .pix-note { text-align: center; margin-top: 8px; font-size: 9px; color: #8792a5; letter-spacing: 0.04em; }
 
+/* ----- PIX: instrucoes, nudge discreto e icones oficiais ----- */
+.pix-card { position: relative; }
+.pix-card .img-icon { display: inline-block; }
+.pix-badge.rev { padding: 9px; }
+.pix-badge.rev .img-icon { width: 26px; height: 26px; filter: brightness(0); }
+.pix-tab .img-icon { width: 15px; height: 15px; filter: brightness(0); }
+
+.pix-howto {
+    display: block; width: 100%; margin-top: 8px; cursor: pointer;
+    padding: 9px 12px; border-radius: 12px;
+    background: transparent; border: 1px solid #cfd8e6; color: #2b3648;
+    font: 750 11px/1.2 var(--font-stack); letter-spacing: 0.04em;
+    transition: background 0.15s ease, border-color 0.15s ease;
+}
+.pix-howto:hover { background: #eef2f8; border-color: #b9c6da; }
+
+.pix-nudge {
+    display: none; margin-top: 9px; text-align: center;
+    font: 800 9.5px/1.2 var(--font-stack); letter-spacing: 0.14em; text-transform: uppercase;
+    color: #0b6b63; background: #d9f5ef; border: 1px solid #a8e3d8;
+    border-radius: 999px; padding: 6px 10px;
+}
+.pix-card.nudge { animation: pixPulse 2.6s ease-in-out infinite; }
+.pix-card.nudge .pix-nudge { display: block; }
+.pix-card.nudge .pix-badge { animation: pixBadge 2.6s ease-in-out infinite; }
+@keyframes pixPulse {
+    0%, 100% { box-shadow: 0 0 0 2px rgba(50, 188, 173, 0.35), 0 18px 40px rgba(0, 0, 0, 0.35); }
+    50% { box-shadow: 0 0 0 7px rgba(50, 188, 173, 0.14), 0 18px 40px rgba(0, 0, 0, 0.35); }
+}
+@keyframes pixBadge { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.1); } }
+#fab-container.nudge .fab-main { animation: fabPulse 2.2s ease-in-out infinite; }
+@keyframes fabPulse {
+    0%, 100% { box-shadow: 0 12px 30px color-mix(in srgb, var(--accent) 45%, transparent); }
+    50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 16%, transparent), 0 12px 30px color-mix(in srgb, var(--accent) 45%, transparent); }
+}
+
+/* guia "How to pay" (abas PIX/Revolut) */
+.guide-tabs { display: flex; gap: 6px; padding: 4px; margin-bottom: 16px; background: rgba(255, 255, 255, 0.06); border-radius: 12px; }
+.guide-tab {
+    flex: 1; border: none; background: transparent; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 9px 6px; border-radius: 9px; color: var(--muted);
+    font: 800 11px/1 var(--font-stack); letter-spacing: 0.12em; text-transform: uppercase;
+}
+.guide-tab .img-icon { width: 15px; height: 15px; filter: brightness(0) invert(1); opacity: 0.8; }
+.guide-tab.active { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.guide-tab.active .img-icon { filter: brightness(0) invert(1); opacity: 1; }
+.guide-actions { margin-top: 16px; }
+.guide-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 11px 16px; border-radius: 999px; cursor: pointer;
+    border: none; text-decoration: none;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05070c;
+    font: 800 12px/1 var(--font-stack); letter-spacing: 0.06em;
+}
+.guide-action:hover { color: #05070c; filter: brightness(1.07); }
+
 /* ===== HISTORICO / LISTAS ===== */
 .history-list { display: flex; flex-direction: column; gap: 8px; }
 .history-item {

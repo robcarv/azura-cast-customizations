@@ -27,6 +27,7 @@ const CONFIG = {
 | 10 | FAB mobile | Floating "+" menu with like/share/WhatsApp/Instagram/PIX/Revolut; PIX/Revolut open the sheet. |
 
 | 11 | Artist banner (`#dc-artist`) | `Now playing` banner prepended into `main#main`, above the player and same width as the player card (860px). Shows photo (Wikipedia thumbnail, initial fallback), name, one-line description, bio (3 lines, 560 chars), fact chips (Wikidata `P31`/`P571`/`P495`/`P136`/`P264`/`P527`, labels via `wbgetentities`, member names), links (Last.fm, Wikipedia, official site `P856`) and a stats column (`Xx in 24h` from the portfolio `radio_artists.json`, `Yk views 30d` from the Wikimedia pageviews API). Cached 24h per artist in `localStorage` (`dc_wiki_v5_*`); non-music pages rejected; remote strings escaped and URLs limited to http(s). |
+| 12 | Support nudge + how-to | `#guide-overlay` is the "How to pay" modal with PIX/Revolut tabs (`guideTab`, `openHowTo`, `closeGuide`, `guideCopy`); the two cards have a `.pix-howto` button. Idle logic: every 5s, if the player is not playing (`aria-label` of `.radio-control-play-button` is not `Stop`) and there was no interaction for 30s, `.pix-card` and `#fab-container` get the `nudge` class (CSS pulse + `Support us · PIX or Revolut` chip); any pointer/key/scroll clears it. |
 
 ## Hooks other code relies on
 
@@ -37,7 +38,7 @@ const CONFIG = {
   `#donation-qr`, `#donation-badge`, `#donation-label`, `#donation-copy-btn`, `#pix-sheet`,
   `#sheet-qr`, `#sheet-badge`, `#sheet-label`, `#sheet-copy-btn`, `#history-container`,
   `#next-song-container`, `#next-song-text`, `#ticker-content`, `#fab-container`,
-  `#dc-artist` (banner), `#dc-artist-name`, `#dc-artist-desc`, `#dc-artist-bio`,
+  `#guide-overlay`, `#guide-steps`, `#guide-actions`, `#dc-artist` (banner), `#dc-artist-name`, `#dc-artist-desc`, `#dc-artist-bio`,
   `#dc-artist-facts`, `#dc-artist-links`, `#dc-artist-stats`, `#dc-stat-plays`, `#dc-stat-views`.
 
 ## Regenerating the embedded QRs
