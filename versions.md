@@ -1,5 +1,15 @@
 # Histórico de Versões
 
+## v5.3 - Dec 2026
+### Alterado
+- "Now playing" do artista virou um BANNER acima do player (861px de largura, alinhado com o
+  card do player), no lugar do cartao fixo na lateral esquerda
+- Banner: foto (150px), eyebrow, nome grande, descricao, bio 3 linhas, chips de fatos +
+  integrantes (nomes via P527), linha de links (Last.fm, Wikipedia, site oficial P856) e
+  coluna de estatisticas a direita ("Xx plays 24h" e "Yk wiki views 30d")
+- "Wiki views 30d" vem da API de metricas da Wikimedia; `main#main` passou a ser coluna
+  (banner + player) e `.public-page`/`.dc-banner` compartilham a largura de 860px
+
 ## v5.2 - Dec 2026
 ### Alterado
 - Cartao do artista maior e mais informativo: 300px de largura, foto do artista (Wikipedia),

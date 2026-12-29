@@ -26,7 +26,7 @@ const CONFIG = {
 | 9 | Now playing / weather | `renderNp(data)` renders listeners, Playing Next, history, sets backdrop + accent. Listens to `document`'s `now-playing` event (`event.detail` = the now-playing object); `fetchNp()` is a 60s watchdog used only after 45s without events. `accentFromArt(url)` samples the cover on a 24x24 canvas, skipping grey/white buckets. `getFullWeather()` adds `daily=sunrise,sunset`, reverse-geocodes the city, updates topbar + sidebar, every 5 min. |
 | 10 | FAB mobile | Floating "+" menu with like/share/WhatsApp/Instagram/PIX/Revolut; PIX/Revolut open the sheet. |
 
-| 11 | Artist card (left, `#dc-artist`) | Shown on >=1280px: photo (Wikipedia thumbnail, initial as fallback), name, one-line description, bio (up to 10 lines, 560 chars), fact chips and links. Data: Wikipedia REST summary (CORS) with music-context search fallback -> Wikidata entity (`P31` type, `P571` inception, `P495` country, `P136` genres, `P264` label, `P527` member count, labels via `wbgetentities`) -> 24h plays from the portfolio `radio_artists.json` (`X× in 24h`). Cached 24h per artist in `localStorage` (`dc_wiki_v4_*`); non-music pages rejected. Links: Last.fm (`last.fm/music/<artist>`) and Wikipedia. |
+| 11 | Artist banner (`#dc-artist`) | `Now playing` banner prepended into `main#main`, above the player and same width as the player card (860px). Shows photo (Wikipedia thumbnail, initial fallback), name, one-line description, bio (3 lines, 560 chars), fact chips (Wikidata `P31`/`P571`/`P495`/`P136`/`P264`/`P527`, labels via `wbgetentities`, member names), links (Last.fm, Wikipedia, official site `P856`) and a stats column (`Xx in 24h` from the portfolio `radio_artists.json`, `Yk views 30d` from the Wikimedia pageviews API). Cached 24h per artist in `localStorage` (`dc_wiki_v5_*`); non-music pages rejected; remote strings escaped and URLs limited to http(s). |
 
 ## Hooks other code relies on
 
@@ -37,7 +37,8 @@ const CONFIG = {
   `#donation-qr`, `#donation-badge`, `#donation-label`, `#donation-copy-btn`, `#pix-sheet`,
   `#sheet-qr`, `#sheet-badge`, `#sheet-label`, `#sheet-copy-btn`, `#history-container`,
   `#next-song-container`, `#next-song-text`, `#ticker-content`, `#fab-container`,
-  `#dc-artist`, `#dc-artist-name`, `#dc-artist-bio`, `#dc-artist-links`.
+  `#dc-artist` (banner), `#dc-artist-name`, `#dc-artist-desc`, `#dc-artist-bio`,
+  `#dc-artist-facts`, `#dc-artist-links`, `#dc-artist-stats`, `#dc-stat-plays`, `#dc-stat-views`.
 
 ## Regenerating the embedded QRs
 
