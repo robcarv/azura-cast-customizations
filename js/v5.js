@@ -1,0 +1,499 @@
+document.addEventListener('DOMContentLoaded', function() {
+    
+    // 1. ÍCONES (COM BASE64 PARA NÃO QUEBRAR NO CELULAR)
+    const ICONS = {
+        whatsapp: '<i class="fa-brands fa-whatsapp"></i>',
+        instagram: '<i class="fa-brands fa-instagram"></i>',
+        telegram: '<i class="fa-brands fa-telegram"></i>',
+        heart: '<i class="fa-solid fa-heart"></i>',
+        share: '<i class="fa-solid fa-share-nodes"></i>',
+        pix: '<img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTIyLjA2NTIgNi42ODE0N0wxOS4zMzc4IDMuOTU0MDVDMTguNzY0IDMuMzgwMzEgMTguNzY0IDIuNDUwMTMgMTkuMzM3OCAxLjg3NjM5TDIwLjIzNiAwLjk3ODE1OUMyMS41NDA1IDIuMjgyNjMgMjIuMTkyNyAzLjk4MzUxIDIyLjE5MjcgNS42ODQ0MUMyMi4xOTI3IDcuMzg1MyAyMS41NDA1IDkuMDg2MTggMjAuMjM2IDEwLjM5MDdMMTkuMzM3OCA5LjQ5MjQyQzE4Ljc2NCA4LjkxODY4IDE4Ljc2NCA3Ljk4ODUgMTkuMzM3OCA3LjQxNDc2TDIyLjA2NTIgNC42ODczM0wyMi4wNjUyIDYuNjgxNDdaTTE0LjUyNzMgMTEuMzY5TDE3LjI1NDcgOC42NDE1N0MxNy44Mjg0IDguMDY3ODMgMTguNzU4NiA4LjA2NzgzIDE5LjMzMjMgOC42NDE1N0wyMC4yMzA2IDkuNTM5OEwxNS40MjU1IDE0LjM0NDhMMTAuNjIwNSA5LjUzOThMMTEuNTE4NyA4LjY0MTU3QzEyLjA5MjUgOC4wNjc4MyAxMy4wMjI2IDguMDY3ODMgMTMuNTk2NCA4LjY0MTU3TDE2LjMyMzggMTEuMzY5SDE0LjUyNzNaTTkuNTQ4NSAxMC42MTEyQzguOTc0NzUgMTEuMTg1IDguMDQ0NTcgMTEuMTg1IDcuNDcwODMgMTAuNjExMkw0Ljc0MzQgNy44ODM4NEg2LjczNzUzTDkuNDY0OTYgMTAuNjExMkMxMC4wMzg3IDExLjE4NSAxMC45Njg5IDExLjE4NSAxMS41NDI2IDEwLjYxMTJMMTQuMjcgNy44ODM4NEgxNi4yNjQyTDEzLjUzNjcgMTAuNjExMkMxMi40MzU3IDExLjcxMjIgMTIuNDM1NyAxMy40OTc1IDEzLjUzNjcgMTQuNTk4NUwxNy45ODMgMTkuMDQ0OEwxNy4wODQ3IDE5Ljk0M0MxNi41MTEgMjAuNTE2OCAxNS41ODA4IDIwLjUxNjggMTUuMDA3IDE5Ljk0M0wxMi4yNzk2IDE3LjIxNTZWMTkuMjA5N0wxNS4wMDcgMjEuOTM3MkMxNS41ODA4IDIyLjUxMDkgMTYuNTExIDIyLjUxMDkgMTcuMDg0NyAyMS45MzcyTDE3Ljk4MyAyMS4wMzg5TDE5LjA4NTUgMjIuMTQxNEMxNy4xMzAxIDI0LjA5NjggMTMuOTYwNSAyNC4wOTY4IDEyLjAwNTEgMjIuMTQxNEw3LjU1ODgzIDE3LjY5NTFMMy4xMTI1OCAyMi4xNDE0QzEuMTU3MiAyNC4wOTY4IC0yLjAxMjQxIDI0LjA5NjggLTMuOTY3NzggMjIuMTQxNEwxLjk4MTM0IDE2LjE5MjNMLTMuOTY3NzggMTAuMjQzMkMtMi4wMTI0MSA4LjI4NzggLTIuMDEyNDEgNS4xMTgyNCAtMy45Njc3OCAzLjE2Mjg3TDEuOTgxMzQgLTIuNzg2MjFMNy45MzA0NSAzLjE2Mjg3QzkuODg1ODIgMS4yMDc1IDEzLjA1NTQgMS4yMDc1IDE1LjAxMDggMy4xNjI4N0wyMC45NTk5IC0yLjc4NjIxQzIyLjkxNTMgLTAuODMwODM5IDI2LjA4NDkgLTAuODMwODM5IDI4LjA0MDIgLTIuNzg2MjFMMjIuMDkxMSAzLjE2Mjg3QzI0LjA0NjUgNS4xMTgyNCAyNC4wNDY1IDguMjg3OCAyMi4wOTExIDEwLjI0MzJMMjguMDQwMiAxNi4xOTIzQzI2LjA4NDkgMTguMTQ3NiAyMi45MTUzIDE4LjE0NzYgMjAuOTU5OSAxNi4xOTIzTDE1LjAxMDggMjIuMTQxNEwxMC41NjQ2IDE3LjY5NTFMMTMuMjkyIDE0Ljk2NzdDMTMuODY1NyAxNC4zOTM5IDEzLjg2NTcgMTMuNDYzNyAxMy4yOTIgMTQuOTY3N0wxMC41NjQ2IDE3LjY5NTFMNi4xMTgzMyAxMy4yNDg4TDguODQ1NzYgMTAuNTIxNEM5LjQxOTUgOS45NDc2NiA5LjQxOTUgOS4wMTc0OCA4Ljg0NTc2IDguNDQzNzRMNi4xMTgzMyA1LjcxNjMxTDEuNjcyMDggMTAuMTYyNkMtMC4yODMyOTIgMTIuMTE3OSAtMC4yODMyOTIgMTUuMjg3NSAxLjY3MjA4IDE3LjI0MjlMMi41NzAzMSAxOC4xNDExQzMuMTQ0MDYgMTguNzE0OSA0LjA3NDI0IDE4LjcxNDkgNC42NDc5OCAxOC4xNDExTDcuMzc1NDEgMTUuNDEzN1YxNy40MDc4TDQuNjQ3OTggMjAuMTM1MkM0LjA3NDI0IDIwLjcwOSAzLjE0NDA2IDIwLjcwOSAyLjU3MDMxIDIwLjEzNTJMMS42NzIwOCAxOS4yMzdMMC41Njk1NjMgMjAuMzM5NUMtMS4zODU4MSAxOC4zODQxIC0xLjM4NTgxIDE1LjIxNDYgMC41Njk1NjMgMTMuMjU5Mkw1LjAxNTgxIDguODEyOTZMMC41Njk1NjMgNC4zNjY3MUMtMS4zODU4MSAyLjQxMTM0IC0xLjM4NTgxIC0wLjc1ODIxNCAwLjU2OTU2MyAtMi43MTM1OUwxLjY3MjA4IC0xLjYxMTA3QzIuMjQ1ODMgLTEuMDM3MzMgMy4xNzYwMSAtMS4wMzczMyAzLjc0OTc1IC0xLjYxMTA3TDYuNDc3MTggLTQuMzM4NVYtMi4zNDQzN0wzLjc0OTc1IDAuMzgzMDU3QzMuMTc2MDEgMC45NTY4IDIuMjQ1ODMgMC45NTY4IDEuNjcyMDggMC4zODMwNTdMMC43NzM4NTUgLTAuNTE1MTc1QzAuMTk1MDg4IDAuMDYzNTYzMyAtMC4xMjI0MjYgMC44NDk1OTIgLTAuMTIyNDI2IDEuNjY4NkMtMC4xMjI0MjYgMi40ODc2MSAwLjE5NTA4OCAzLjI3MzY0IDAuNzczODU1IDMuODUyMzhMNS4yMjAxIDguMjk4NjNMOS42NjYzNSAzLjg1MjM4TDguNzY4MTIgMi45NTQxNUM4LjE5NDM4IDIuMzgwNCA3LjI2NDE5IDIuMzgwNCA2LjY5MDQ1IDIuOTU0MTVMMy45NjMwMiA1LjY4MTU4SDEuOTY4ODlMNC42OTYzMiAyLjk1NDE1QzUuMjcwMDYgMi4zODA0IDYuMjAwMjUgMi4zODA0IDYuNzczOTkgMi45NTQxNUw3LjY3MjIyIDMuODUyMzhDOC4yNTA5OSAzLjI3MzY0IDkuMDM3MDIgMi45NTYxMyA5Ljg1NjAzIDIuOTU2MTNDMTAuNjc1IDIuOTU2MTMgMTEuNDYxMSAzLjI3MzY0IDEyLjAzOTggMy44NTIzOEwxNC43NjcyIDEuMTI0OTZIMTIuNzczMUwxNS41MDA1IDMuODUyMzhDMTYuMDc0MyA0LjQyNjEyIDE3LjAwNDUgNC40MjYxMiAxNy41NzgyIDMuODUyMzhMMTguNDc2NCAyLjk1NDE1QzE5LjA1NSIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9zdmc+" class="img-icon">',
+        revolut: '<img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjQgMjQiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTMuMiA1aDExLjZMMTIgMTAuOEg2TDMuMiA1em0xNy42IDE0SDkuMmwyLjgtNS44aDZsMi44IDUuOHpNMTIgMTEuMmwyLjgtNS44aDZMMTIgMjRWMTEuMnoiIGZpbGw9ImN1cnJlbnRDb2xvciIvPjwvc3ZnPg==" class="img-icon">'
+    };
+
+    // 2. CONFIGURAÇÃO
+    const CONFIG = {
+        api_url: 'https://dublincalling.duckdns.org/api/nowplaying/dublincalling',
+        telegram_bot: 'https://t.me/Siteschanges_bot', 
+        pix_key: '00020126330014BR.GOV.BCB.PIX0111330518788395204000053039865802BR5901N6001C62070503***63043C9E',
+        revolut_user: 'robertao',
+        whatsapp: 'https://wa.me/3530830209354',
+        instagram: 'https://instagram.com/chch_changes',
+        stationName: 'Dublin Calling',
+        timezone: 'Europe/Dublin',
+        qr_pix: 'data:image/png;base64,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',
+        qr_rev: 'data:image/png;base64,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'
+    };
+
+    let currentDonationData = CONFIG.pix_key; 
+    let currentDonationType = 'pix';
+
+    // toast simples (substitui alert())
+    function showToast(msg) {
+        let t = document.getElementById('dc-toast');
+        if (!t) {
+            t = document.createElement('div'); t.id = 'dc-toast';
+            t.style.cssText = 'position:fixed;left:50%;bottom:110px;transform:translateX(-50%);background:rgba(12,12,18,.95);color:#fff;padding:10px 16px;border-radius:12px;border:1px solid var(--accent);box-shadow:0 8px 24px rgba(0,0,0,.5);font:600 13px/1.3 var(--font-stack);z-index:10050;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center';
+            t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite');
+            document.body.appendChild(t);
+        }
+        t.textContent = msg; t.style.opacity = '1';
+        clearTimeout(t._h); t._h = setTimeout(() => { t.style.opacity = '0'; }, 2600);
+    }
+
+    // 2b. BACKDROP DINAMICO (capa desfocada em crossfade) + mesma origem
+    const sameOrigin = (url) => {
+        try {
+            const u = new URL(url, location.href);
+            return (u.pathname.indexOf('/api/') === 0 && u.origin !== location.origin)
+                ? location.origin + u.pathname + u.search : url;
+        } catch (e) { return url; }
+    };
+    if (!document.getElementById('bg-a')) {
+        ['bg-a', 'bg-b', 'bg-tint', 'bg-scrim'].forEach(id => { const d = document.createElement('div'); d.id = id; document.body.appendChild(d); });
+    }
+    let bgFront = 'bg-a';
+    let lastArtUrl = '';
+    function setBackdrop(url) {
+        const u = sameOrigin(url);
+        if (!u || u === lastArtUrl) return;
+        lastArtUrl = u;
+        const next = bgFront === 'bg-a' ? 'bg-b' : 'bg-a';
+        const el = document.getElementById(next);
+        if (!el) return;
+        el.style.backgroundImage = `url("${u}")`;
+        el.classList.add('show');
+        const prev = document.getElementById(bgFront);
+        if (prev) prev.classList.remove('show');
+        bgFront = next;
+    }
+
+    // 3. TOPBAR (marca, ON AIR, ouvintes, clima, relogio)
+    if (!document.querySelector('.dc-topbar')) {
+        const bar = document.createElement('div');
+        bar.className = 'dc-topbar';
+        bar.innerHTML = `
+            <div class="dc-brand">
+                <span class="dc-live-dot"></span>
+                <span class="dc-brand-name">Dublin Calling</span>
+                <span class="dc-brand-sub">24/7 Radio</span>
+            </div>
+            <div class="dc-top-right">
+                <span class="glass-pill"><span class="red-dot"></span> ON AIR</span>
+                <span class="glass-pill dc-hide-sm">👥 <span id="listener-count">--</span></span>
+                <span class="glass-pill dc-hide-sm"><span id="weather-text">...</span></span>
+                <span class="glass-pill dc-hide-sm" id="dc-clock">--:--</span>
+            </div>`;
+        document.body.appendChild(bar);
+    }
+    function tickClock() {
+        const el = document.getElementById('dc-clock');
+        if (el) el.textContent = new Intl.DateTimeFormat('en-GB', { timeZone: CONFIG.timezone, hour: '2-digit', minute: '2-digit' }).format(new Date());
+    }
+    tickClock();
+    setInterval(tickClock, 15000);
+
+    // 4. MODAL DE INSTRUÇÕES E COACH MARK
+    if(!document.getElementById('guide-overlay')) {
+        const overlay = document.createElement('div');
+        overlay.id = 'guide-overlay';
+        overlay.innerHTML = `
+            <div class="guide-card">
+                <div class="guide-title">How to Support?</div>
+                <div class="guide-steps">
+                    <div class="guide-step"><div class="step-num">1</div><div class="step-text">Click to Copy the Key/Link.</div></div>
+                    <div class="guide-step"><div class="step-num">2</div><div class="step-text">Open your App (Revolut or Bank).</div></div>
+                    <div class="guide-step"><div class="step-num">3</div><div class="step-text">Paste into "Pix Copy & Paste" or Browser.</div></div>
+                </div>
+                <button class="guide-close" onclick="closeGuide()">Got it!</button>
+            </div>
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    if(!document.getElementById('coach-mark')) {
+        const coach = document.createElement('div');
+        coach.id = 'coach-mark';
+        if(window.innerWidth <= 1024) {
+            coach.style.bottom = '140px'; coach.style.right = '18px';
+            coach.innerHTML = `<span class="coach-text">Support us!</span> <span class="coach-arrow">↴</span>`;
+        } else {
+            coach.style.top = '58%'; coach.style.right = '348px';
+            coach.innerHTML = `<span class="coach-text">Support us!</span> <span class="coach-arrow">→</span>`;
+        }
+        document.body.appendChild(coach);
+        setTimeout(() => { coach.style.opacity = '1'; }, 2000);
+        setTimeout(() => { coach.style.opacity = '0'; }, 10000);
+    }
+
+    window.openGuide = function() {
+        document.getElementById('guide-overlay').classList.add('active');
+        window.copyDonation();
+    };
+    window.closeGuide = function() { document.getElementById('guide-overlay').classList.remove('active'); };
+
+    // 5. FUNÇÕES DE INTERAÇÃO (Reações e Compartilhar)
+    window.sendReaction = function() {
+        const emojis = ['❤️', '🔥', '👏', '🎶', '🎸'];
+        const reaction = document.createElement('div');
+        reaction.className = 'floating-reaction';
+        reaction.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        const randomX = Math.floor(Math.random() * 60) - 30; 
+        reaction.style.transform = `translateX(${randomX}px)`;
+        document.body.appendChild(reaction);
+        setTimeout(() => reaction.remove(), 2500);
+    };
+
+    window.shareStation = function() {
+        const shareData = { title: CONFIG.stationName, text: `🎵 I'm listening to ${CONFIG.stationName}! Tune in with me:`, url: window.location.href };
+        if (navigator.share) { navigator.share(shareData).catch(err => console.log('Share canceled')); } 
+        else { window.open(`https://wa.me/?text=${encodeURIComponent(shareData.text + " " + shareData.url)}`, '_blank'); }
+    };
+
+    // 6. SIDEBAR DO DESKTOP (Dashboard Lateral)
+    if (!document.getElementById('right-dashboard')) {
+        const dashboard = document.createElement('div');
+        dashboard.id = 'right-dashboard';
+
+        dashboard.innerHTML = `
+            <div class="sidebar-header">
+                <div class="sidebar-title">DASHBOARD</div>
+            </div>
+            <div class="weather-grid">
+                <div class="weather-item"><div class="weather-value" id="side-wind">--</div><div class="weather-label">Wind</div></div>
+                <div class="weather-item"><div class="weather-value" id="side-humid">--</div><div class="weather-label">Humidity</div></div>
+            </div>
+            <div id="next-song-container" style="display:none;">
+                <div class="sidebar-title" style="color:var(--accent); margin-top:10px;">Playing Next</div>
+                <div class="history-item" style="color: white; font-weight: bold;"><span class="history-icon">⏭️</span> <span id="next-song-text">Loading...</span></div>
+            </div>
+            <div>
+                <div class="sidebar-title">Interact</div>
+                <a href="${CONFIG.telegram_bot}" target="_blank" class="telegram-card">
+                    <div class="tg-icon">${ICONS.telegram}</div>
+                    <div class="tg-info"><div class="tg-text">Request a Song</div><div class="tg-sub">via Telegram</div></div>
+                </a>
+                <div class="social-grid">
+                    <button class="social-btn btn-heart" onclick="sendReaction()" title="Like this song" aria-label="Like this song">${ICONS.heart}</button>
+                    <button class="social-btn btn-share" onclick="shareStation()" title="Share Station" aria-label="Share station">${ICONS.share}</button>
+                    <a href="${CONFIG.whatsapp}" target="_blank" class="social-btn btn-whatsapp" title="WhatsApp" aria-label="WhatsApp">${ICONS.whatsapp}</a>
+                    <a href="${CONFIG.instagram}" target="_blank" class="social-btn btn-instagram" title="Instagram" aria-label="Instagram">${ICONS.instagram}</a>
+                </div>
+            </div>
+            <div>
+                <div class="sidebar-title">Support Us</div>
+                <div class="pix-card" style="margin-top:8px">
+                    <div class="pix-tabs">
+                        <button type="button" class="pix-tab active" data-type="pix" onclick="switchDonation('pix')">${ICONS.pix} PIX</button>
+                        <button type="button" class="pix-tab" data-type="rev" onclick="switchDonation('revolut')">${ICONS.revolut} Revolut</button>
+                    </div>
+                    <div class="pix-qr-wrap">
+                        <img src="${CONFIG.qr_pix}" id="donation-qr" class="pix-qr" alt="PIX QR code">
+                        <span class="pix-badge" id="donation-badge">${ICONS.pix}</span>
+                    </div>
+                    <div class="pix-label" id="donation-label">Scan with your bank app</div>
+                    <button type="button" class="pix-copy" id="donation-copy-btn" onclick="copyDonation()">Copy PIX key</button>
+                    <div class="pix-note">PIX copia e cola · Revolut tag</div>
+                </div>
+            </div>
+            <div>
+                <div class="sidebar-title">Recently Played</div>
+                <div class="history-list" id="history-container"><div class="history-item">Loading...</div></div>
+            </div>
+        `;
+        document.body.appendChild(dashboard);
+    }
+
+    // 7. FUNÇÕES DE DOAÇÃO (PIX / Revolut) — cartao na sidebar + sheet no mobile
+    function renderDonation() {
+        const isPix = currentDonationType === 'pix';
+        currentDonationData = isPix ? CONFIG.pix_key : `https://revolut.me/${CONFIG.revolut_user}`;
+        ['donation-qr', 'sheet-qr'].forEach(id => { const q = document.getElementById(id); if (q) q.src = isPix ? CONFIG.qr_pix : CONFIG.qr_rev; });
+        ['donation-badge', 'sheet-badge'].forEach(id => {
+            const b = document.getElementById(id);
+            if (!b) return;
+            b.className = isPix ? 'pix-badge' : 'pix-badge rev';
+            b.innerHTML = isPix ? ICONS.pix : 'R';
+        });
+        ['donation-label', 'sheet-label'].forEach(id => { const l = document.getElementById(id); if (l) l.textContent = isPix ? 'Scan with your bank app' : 'Scan or open Revolut'; });
+        ['donation-copy-btn', 'sheet-copy-btn'].forEach(id => { const bt = document.getElementById(id); if (bt) bt.textContent = isPix ? 'Copy PIX key' : 'Copy Revolut link'; });
+        document.querySelectorAll('.pix-tab').forEach(t => t.classList.toggle('active', t.dataset.type === (isPix ? 'pix' : 'rev')));
+    }
+
+    window.copyDonation = function() {
+        navigator.clipboard.writeText(currentDonationData).then(() => {
+            showToast(currentDonationType === 'pix' ? '✅ PIX key copied' : '✅ Revolut link copied');
+        }).catch(() => { prompt('Copy manually:', currentDonationData); });
+    };
+
+    window.switchDonation = function(type) {
+        currentDonationType = type;
+        renderDonation();
+    };
+
+    // sheet do PIX (mobile): o cartao da sidebar fica escondido abaixo de 1180px
+    if (!document.getElementById('pix-sheet')) {
+        const sheet = document.createElement('div');
+        sheet.id = 'pix-sheet';
+        sheet.innerHTML = `
+            <div class="pix-sheet-card" role="dialog" aria-modal="true" aria-label="Support Dublin Calling">
+                <button type="button" class="pix-sheet-close" onclick="closePixSheet()" aria-label="Close">✕</button>
+                <div class="pix-card">
+                    <div class="pix-tabs">
+                        <button type="button" class="pix-tab active" data-type="pix" onclick="switchDonation('pix')">${ICONS.pix} PIX</button>
+                        <button type="button" class="pix-tab" data-type="rev" onclick="switchDonation('revolut')">${ICONS.revolut} Revolut</button>
+                    </div>
+                    <div class="pix-qr-wrap">
+                        <img src="${CONFIG.qr_pix}" id="sheet-qr" class="pix-qr" alt="PIX QR code">
+                        <span class="pix-badge" id="sheet-badge">${ICONS.pix}</span>
+                    </div>
+                    <div class="pix-label" id="sheet-label">Scan with your bank app</div>
+                    <button type="button" class="pix-copy" id="sheet-copy-btn" onclick="copyDonation()">Copy PIX key</button>
+                    <div class="pix-note">PIX copia e cola · Revolut tag</div>
+                </div>
+            </div>`;
+        sheet.addEventListener('click', (e) => { if (e.target === sheet) window.closePixSheet(); });
+        document.body.appendChild(sheet);
+    }
+    window.openPixSheet = function(type) {
+        if (type) window.switchDonation(type);
+        const s = document.getElementById('pix-sheet');
+        if (s) s.classList.add('active');
+    };
+    window.closePixSheet = function() {
+        const s = document.getElementById('pix-sheet');
+        if (s) s.classList.remove('active');
+    };
+    window.openGuide = window.openPixSheet;
+
+    renderDonation();
+
+    // 7b. PANO DE FUNDO POR HORA DO DIA (fases: dawn/day/dusk/night)
+    let sunTimes = null; // {rise: Date, set: Date} — vem do Open-Meteo (getFullWeather)
+    function todPhase() {
+        const now = new Date();
+        if (sunTimes) {
+            const { rise, set } = sunTimes, M = 60000;
+            if (now < new Date(+rise - 45 * M)) return 'night';
+            if (now < new Date(+rise + 60 * M)) return 'dawn';
+            if (now < new Date(+set - 90 * M)) return 'day';
+            if (now < new Date(+set + 45 * M)) return 'dusk';
+            return 'night';
+        }
+        const h = now.getHours() + now.getMinutes() / 60; // fallback fixo (Dublin)
+        return h < 5 || h >= 21 ? 'night' : h < 8.5 ? 'dawn' : h < 17 ? 'day' : h < 20 ? 'dusk' : 'night';
+    }
+    function applyTod() {
+        const p = todPhase();
+        if (document.body.dataset.tod !== p) document.body.dataset.tod = p;
+    }
+    applyTod();
+    setInterval(applyTod, 60000);
+
+    // 8. FOOTER E NOTÍCIAS
+    if (!document.getElementById('modern-footer')) {
+        const footer = document.createElement('div');
+        footer.id = 'modern-footer';
+        footer.innerHTML = `
+            <div class="news-badge">MUSIC NEWS</div>
+            <div class="ticker-container"><div class="ticker-wrapper" id="ticker-content">Loading feeds...</div></div>
+            <div id="integrated-visualizer"></div>
+        `;
+        document.body.appendChild(footer);
+    }
+    const vizContainer = document.getElementById('integrated-visualizer');
+    if (vizContainer && vizContainer.childElementCount === 0) {
+        for(let i=0; i<10; i++) {
+            const bar = document.createElement('div');
+            bar.className = 'mini-bar';
+            bar.style.animationDuration = (Math.random() * 0.5 + 0.5) + 's';
+            vizContainer.appendChild(bar);
+        }
+    }
+
+    const RSS_API = "https://api.rss2json.com/v1/api.json?rss_url=";
+    const feeds = [ { name: 'Pitchfork', url: 'https://pitchfork.com/feed/feed-news/rss' }, { name: 'Billboard', url: 'https://www.billboard.com/feed/' }, { name: 'NME', url: 'https://www.nme.com/feed' } ];
+    async function loadNews() {
+        const contentDiv = document.getElementById('ticker-content');
+        if(!contentDiv) return;
+        const render = (items) => {
+            if (!items || !items.length) { contentDiv.innerHTML = '<div class="ticker-item">Welcome to Dublin Calling Radio</div>'; return; }
+            const html = items.map(news => `<div class="ticker-item"><a href="${news.link}" target="_blank"><span class="source-tag">${news.source}</span> ${news.title}</a></div>`).join('');
+            contentDiv.innerHTML = html + html + html;
+        };
+        let cached = null;
+        try { cached = JSON.parse(sessionStorage.getItem('newsCache') || 'null'); } catch (e) {}
+        if (cached && Date.now() - cached.t < 10 * 60 * 1000) { render(cached.items); return; }
+        const results = await Promise.allSettled(feeds.map(feed =>
+            fetch(RSS_API + encodeURIComponent(feed.url), { signal: AbortSignal.timeout(6000) })
+                .then(res => res.json())
+                .then(data => data.status === 'ok' ? data.items.slice(0, 3).map(item => ({ source: feed.name, title: item.title, link: item.link })) : [])
+        ));
+        const items = results.flatMap(r => r.status === 'fulfilled' ? r.value : []);
+        if (items.length) {
+            items.sort(() => Math.random() - 0.5);
+            try { sessionStorage.setItem('newsCache', JSON.stringify({ t: Date.now(), items })); } catch (e) {}
+            render(items);
+        } else if (!document.querySelector('#ticker-content .ticker-item')) {
+            render([]);
+        }
+    }
+    loadNews();
+
+    // 9. DADOS DO AZURACAST (via evento "now-playing" do player) E CLIMA
+    function renderNp(data) {
+        const countEl = document.getElementById('listener-count');
+        const historyEl = document.getElementById('history-container');
+        const nextSongContainer = document.getElementById('next-song-container');
+        const nextSongText = document.getElementById('next-song-text');
+        if (!data) return;
+        if (countEl && data.listeners) countEl.textContent = data.listeners.total;
+        if (data.playing_next && data.playing_next.song) {
+            nextSongText.textContent = `${data.playing_next.song.artist} - ${data.playing_next.song.title}`;
+            nextSongContainer.style.display = 'block';
+        } else if (nextSongContainer) { nextSongContainer.style.display = 'none'; }
+        if (data.song_history && data.song_history.length > 0) {
+            let historyHTML = '';
+            data.song_history.slice(0, 3).forEach(sh => {
+                historyHTML += `<div class="history-item"><span class="history-icon">🎵</span> <span><b>${sh.song.artist}</b> - ${sh.song.title}</span></div>`;
+            });
+            historyEl.innerHTML = historyHTML;
+        }
+        if (data.now_playing && data.now_playing.song && data.now_playing.song.art) {
+            setBackdrop(data.now_playing.song.art);
+            accentFromArt(data.now_playing.song.art);
+        }
+    }
+
+    // cor de destaque pela capa (canvas local; se falhar por CORS mantem o tema)
+    let lastArt = '';
+    function accentFromArt(url) {
+        if (url === lastArt) return;
+        lastArt = url;
+        url = sameOrigin(url);
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+            try {
+                const c = document.createElement('canvas'); c.width = c.height = 24;
+                const x = c.getContext('2d'); x.drawImage(img, 0, 0, 24, 24);
+                const p = x.getImageData(0, 0, 24, 24).data, b = {};
+                for (let i = 0; i < p.length; i += 4) {
+                    if (p[i + 3] < 128) continue;
+                    const k = [(p[i] >> 5) << 5, (p[i + 1] >> 5) << 5, (p[i + 2] >> 5) << 5].join(',');
+                    b[k] = (b[k] || 0) + 1;
+                }
+                const entries = Object.entries(b).map(([k, c2]) => ({ c: c2, rgb: k.split(',').map(Number) }));
+                // descarta cinzas/brancos: capa monocromatica mantem a cor da fase do dia
+                const vivid = entries.filter(e => Math.max(...e.rgb) - Math.min(...e.rgb) >= 45 && Math.max(...e.rgb) < 235);
+                if (!vivid.length) return;
+                const top = vivid.sort((a, b2) => b2.c - a.c)[0].rgb;
+                const s = Math.max(...top) > 200 ? 0.85 : 1;
+                document.body.style.setProperty('--accent', `rgb(${top.map(v => Math.min(255, v * s + 30)).join(',')})`);
+            } catch (e) {}
+        };
+        img.src = url;
+    }
+
+    let lastNp = 0;
+    document.addEventListener('now-playing', (e) => { lastNp = Date.now(); renderNp(e.detail); });
+    async function fetchNp() {
+        try { const res = await fetch(CONFIG.api_url); renderNp(await res.json()); }
+        catch (e) { simulateData(document.getElementById('listener-count'), document.getElementById('history-container')); }
+    }
+    function simulateData(countEl, historyEl) {
+        if(countEl && (!countEl.textContent || countEl.textContent === '--')) countEl.textContent = Math.floor(Math.random()*(150-50)+50);
+        if(historyEl && historyEl.innerText.includes('Loading')) historyEl.innerHTML = '<div class="history-item">🎵 Loading...</div>';
+    }
+    setInterval(() => { if (Date.now() - lastNp > 45000) fetchNp(); }, 60000);
+    fetchNp();
+
+    async function getFullWeather(lat, lon) {
+        try {
+            let cityName = "Dublin";
+            try {
+                const cityRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=en`);
+                const cityData = await cityRes.json();
+                cityName = cityData.city || cityData.locality || "Local";
+            } catch (err) {}
+            const weatherRes = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true&hourly=relativehumidity_2m&windspeed_unit=kmh&daily=sunrise,sunset&timezone=auto`);
+            const weatherData = await weatherRes.json();
+            if (weatherData.daily && weatherData.daily.sunrise && weatherData.daily.sunrise[0]) {
+                sunTimes = { rise: new Date(weatherData.daily.sunrise[0]), set: new Date(weatherData.daily.sunset[0]) };
+                applyTod();
+            }
+            const current = weatherData.current_weather;
+            const temp = Math.round(current.temperature);
+            const wind = Math.round(current.windspeed);
+            const hourIndex = new Date().getHours();
+            const humidity = weatherData.hourly.relativehumidity_2m[hourIndex] || 60;
+            const code = current.weathercode;
+            let icon = "☁️";
+            if(code <= 1) icon = "☀️"; else if(code >= 51) icon = "🌧️"; else if(code >= 95) icon = "⚡";
+            document.getElementById('weather-text').textContent = `${cityName}: ${temp}°C ${icon}`;
+            if(document.getElementById('side-wind')) document.getElementById('side-wind').textContent = `${wind} km/h`;
+            if(document.getElementById('side-humid')) document.getElementById('side-humid').textContent = `${humidity}%`;
+        } catch (e) { console.log(e); }
+    }
+    function initWeather() {
+        if(navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(pos => getFullWeather(pos.coords.latitude, pos.coords.longitude), err => getFullWeather(53.3498, -6.2603));
+        } else { getFullWeather(53.3498, -6.2603); }
+    }
+    initWeather();
+    setInterval(initWeather, 300000);
+
+    // 10. MENU FLUTUANTE DO CELULAR (Botão "+" que abre as opções)
+    if (!document.getElementById('fab-container')) {
+        const fabContainer = document.createElement('div');
+        fabContainer.id = 'fab-container';
+        
+        const mainBtn = document.createElement('button');
+        mainBtn.className = 'fab-main';
+        mainBtn.innerHTML = '<i class="fa-solid fa-plus"></i>';
+        
+        const buttonsContainer = document.createElement('div');
+        buttonsContainer.id = 'fab-buttons-container';
+
+        mainBtn.onclick = function() {
+            mainBtn.classList.toggle('active');
+            buttonsContainer.classList.toggle('show');
+        };
+
+        window.mobileCopy = function(text, type) {
+            navigator.clipboard.writeText(text).then(() => { 
+                showToast(`✅ ${type} COPIED! Paste it in your Bank App.`);
+                mainBtn.classList.remove('active');
+                buttonsContainer.classList.remove('show');
+            });
+        };
+
+        const btns = [
+            { icon: ICONS.heart, label: 'Like this song', action: 'sendReaction()', type: 'func', class: 'btn-heart' },
+            { icon: ICONS.share, label: 'Share station', action: 'shareStation()', type: 'func', class: 'btn-share' },
+            { icon: ICONS.whatsapp, label: 'WhatsApp', link: CONFIG.whatsapp, type: 'link', class: 'btn-whatsapp-mobile' },
+            { icon: ICONS.instagram, label: 'Instagram', link: CONFIG.instagram, type: 'link', class: 'btn-instagram-mobile' },
+            { icon: ICONS.pix, label: 'PIX', action: `openPixSheet('pix')`, type: 'func', class: 'btn-pix-mobile' },
+            { icon: ICONS.revolut, label: 'Revolut', action: `openPixSheet('revolut')`, type: 'func', class: 'btn-rev-mobile' }
+        ];
+
+        btns.forEach(b => {
+            const btn = document.createElement('button');
+            btn.className = 'fab-btn';
+            btn.setAttribute('aria-label', b.label || b.class);
+            if(b.class) btn.classList.add(b.class);
+            btn.innerHTML = b.icon;
+            
+            if(b.type === 'link') {
+                btn.onclick = () => window.open(b.link, '_blank');
+            } else {
+                btn.setAttribute('onclick', b.action);
+            }
+            buttonsContainer.appendChild(btn);
+        });
+
+        fabContainer.appendChild(buttonsContainer);
+        fabContainer.appendChild(mainBtn);
+        document.body.appendChild(fabContainer);
+    }
+});

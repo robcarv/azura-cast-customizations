@@ -1,5 +1,33 @@
 # Histórico de Versões
 
+## v5.0 - Dec 2026
+### Adicionado
+- Redesign completo da página pública (modelo de rádio moderna): topbar fixa (marca,
+  ON AIR, ouvintes, clima, relógio de Dublin), hero em vidro com capa 264px, título/artista
+  grandes, barra de progresso fina em gradiente, play circular em gradiente, links em pill
+- Backdrop dinâmico: capa atual desfocada (blur 58px) em crossfade (#bg-a/#bg-b) + camada
+  de cor por hora do dia (nascer/pôr do sol do Open-Meteo) + vinheta
+- Tema por fase do dia: `body[data-tod]` (dawn/day/dusk/night) com paletas próprias
+- Cor de destaque pela capa da música (canvas 24x24; cinza/branco ignorado)
+- Cartão PIX novo: abas PIX/Revolut, QR 188px com badge circular do PIX, botão copiar
+  e sheet no mobile (FAB -> PIX)
+- QR codes embutidos no JS como PNG base64 (gerados localmente), sem api.qrserver.com
+- Dados de now-playing pelo evento `now-playing` do player (fim do polling de 15s) com
+  watchdog de 60s
+- Ticker de notícias com cache de 10 min, timeout de 6s e fallback
+- Toast no lugar de `alert()`; `aria-label` nos botões só-ícone
+- `scripts/radio_branding.py` (pull/push/diff/backup/restore via API) + docs/UPDATE.md
+
+### Alterado
+- `css/main.css` e `js/main.js` passam a ser a versão atual (cópias em `v5.*`)
+- Layout full-bleed: reset do `#page-wrapper` (margem de 60px do AzuraCast)
+- Rodapé de produto do AzuraCast oculto; foto de fundo antiga neutralizada
+- Metadados da página (changelog, README, docs) atualizados para o processo atual
+
+### Removido
+- Botão de troca de tema (4 temas) — substituído pelo fundo automático por hora do dia
+- Dependência do QR dinâmico externo (api.qrserver.com)
+
 ## v4.0 - Jun 2026
 ### Adicionado
 - Telegram Bot v2: mensagens interativas com inline keyboard
