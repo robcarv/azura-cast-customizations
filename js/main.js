@@ -500,22 +500,27 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.appendChild(fabContainer);
     }
 
-    // 11. CARTAO DO ARTISTA (lateral esquerda) — Wikipedia (CORS) + links Last.fm
+    // 11. CARTAO DO ARTISTA (lateral esquerda) — Wikipedia + Wikidata + estatisticas da radio
     const artistCardEl = document.createElement('aside');
     artistCardEl.className = 'dc-artist';
     artistCardEl.id = 'dc-artist';
     artistCardEl.setAttribute('aria-live', 'polite');
     artistCardEl.innerHTML = `
-        <div class="dc-artist-title">Now playing</div>
-        <div class="dc-artist-name" id="dc-artist-name"></div>
-        <div class="dc-artist-bio" id="dc-artist-bio"></div>
-        <div class="dc-artist-links" id="dc-artist-links"></div>`;
+        <div class="dc-artist-photo" id="dc-artist-photo"></div>
+        <div class="dc-artist-body">
+            <div class="dc-artist-title">Now playing</div>
+            <div class="dc-artist-name" id="dc-artist-name"></div>
+            <div class="dc-artist-desc" id="dc-artist-desc"></div>
+            <div class="dc-artist-bio" id="dc-artist-bio"></div>
+            <div class="dc-artist-facts" id="dc-artist-facts"></div>
+            <div class="dc-artist-links" id="dc-artist-links"></div>
+        </div>`;
     document.body.appendChild(artistCardEl);
 
     const artistState = { current: '', token: 0 };
     const wikiCache = {
-        get: (k) => { try { return JSON.parse(localStorage.getItem('dc_wiki_v2_' + k) || 'null'); } catch (e) { return null; } },
-        set: (k, v) => { try { localStorage.setItem('dc_wiki_' + k, JSON.stringify(v)); } catch (e) {} }
+        get: (k) => { try { return JSON.parse(localStorage.getItem('dc_wiki_v4_' + k) || 'null'); } catch (e) { return null; } },
+        set: (k, v) => { try { localStorage.setItem('dc_wiki_v4_' + k, JSON.stringify(v)); } catch (e) {} }
     };
     const lastfmUrl = (a) => 'https://www.last.fm/music/' + encodeURIComponent(a).replace(/%20/g, '+');
 
@@ -526,6 +531,8 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!d || d.type === 'disambiguation' || !d.extract || d.type === 'no-extract') return null;
         return {
             desc: d.description || '', extract: d.extract, title: d.title,
+            thumb: (d.thumbnail && d.thumbnail.source) || null,
+            qid: d.wikibase_item || null,
             url: (d.content_urls && d.content_urls.desktop && d.content_urls.desktop.page) || ('https://en.wikipedia.org/wiki/' + encodeURIComponent(d.title))
         };
     }
@@ -552,11 +559,9 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     async function wikiArtistInfo(artist) {
-        // 1) pagina com o nome exato
         let direct = null;
         try { direct = await wikiSummary(artist); } catch (e) {}
-        if (isMusic(direct, artist)) return direct;        // ex: "John Peel" -> DJ; "Bearsuit" -> banda
-        // 2) busca com contexto musical (pagina exata pode ser outra coisa: "LOCUS" = sistema operacional)
+        if (isMusic(direct, artist)) return direct;
         const tried = new Set(direct ? [direct.title] : []);
         for (const q of [artist + ' band', artist + ' musician', artist + ' singer', artist + ' rapper']) {
             const titles = await wikiTitles(q);
@@ -571,43 +576,115 @@ document.addEventListener('DOMContentLoaded', function() {
         return null;
     }
 
+    async function wdLabels(ids) {
+        if (!ids.length) return {};
+        try {
+            const r = await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&languages=en&props=labels&ids=${ids.join('|')}`, { signal: AbortSignal.timeout(6000) });
+            if (!r.ok) return {};
+            const d = await r.json();
+            const out = {};
+            for (const id of ids) { const e = d.entities && d.entities[id]; if (e && e.labels && e.labels.en) out[id] = e.labels.en.value; }
+            return out;
+        } catch (e) { return {}; }
+    }
+
+    async function wikidataFacts(qid) {
+        try {
+            const r = await fetch(`https://www.wikidata.org/wiki/Special:EntityData/${qid}.json`, { signal: AbortSignal.timeout(6000) });
+            if (!r.ok) return [];
+            const d = await r.json();
+            const ent = d.entities && d.entities[qid];
+            if (!ent) return [];
+            const claims = ent.claims || {};
+            const items = (p) => (claims[p] || []).map(c => c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value && c.mainsnak.datavalue.value.id).filter(Boolean);
+            const firstVal = (p) => { const c = (claims[p] || [])[0]; return (c && c.mainsnak && c.mainsnak.datavalue && c.mainsnak.datavalue.value) || null; };
+            const inst = items('P31'), country = items('P495')[0] || null, genre = items('P136');
+            const label = items('P264')[0] || null;           // record label
+            const inc = firstVal('P571') && firstVal('P571').time;
+            const members = (claims.P527 || []).length;
+            const ids = [...inst.slice(0, 1), ...(country ? [country] : []), ...genre.slice(0, 2), ...(label ? [label] : [])];
+            const labels = await wdLabels(ids);
+            const facts = [];
+            const kind = inst[0] && labels[inst[0]];
+            if (kind) facts.push(kind === 'human' ? 'solo artist' : kind);
+            if (inc) { const m = /^[+-](\d{4})/.exec(inc); if (m && m[1] !== '0000') facts.push('since ' + m[1]); }
+            if (country && labels[country]) facts.push(labels[country]);
+            if (members > 1 && members <= 12) facts.push(members + ' members');
+            genre.slice(0, 2).forEach(g => { if (labels[g]) facts.push(labels[g]); });
+            if (label && labels[label]) facts.push(labels[label]);
+            return facts;
+        } catch (e) { return []; }
+    }
+
+    // quantas vezes o artista tocou na radio nas ultimas 24h (JSON publico do portfolio)
+    let playsCache = { t: 0, items: [] };
+    async function radioPlays(name) {
+        try {
+            if (Date.now() - playsCache.t > 10 * 60 * 1000) {
+                const r = await fetch('https://robcarv.github.io/radio_artists.json', { signal: AbortSignal.timeout(6000) });
+                if (r.ok) { const d = await r.json(); playsCache = { t: Date.now(), items: d.items || [] }; }
+            }
+        } catch (e) {}
+        const n = (name || '').toLowerCase().trim();
+        if (!n) return null;
+        const equal = playsCache.items.find(i => (i.name || '').toLowerCase().trim() === n);
+        if (equal && equal.plays24h != null) return equal.plays24h;
+        return null;
+    }
+
     async function getArtistInfo(artist) {
         const key = artist.toLowerCase().replace(/[^a-z0-9]+/g, '_').slice(0, 120);
         const cached = wikiCache.get(key);
-        if (cached && Date.now() - cached.t < 24 * 3600 * 1000 && (cached.info === null || isMusic(cached.info, artist))) return cached.info;
-        let info = null;
-        try { info = await wikiArtistInfo(artist); } catch (e) {}
-        wikiCache.set(key, { t: Date.now(), info });
-        return info;
+        if (cached && Date.now() - cached.t < 24 * 3600 * 1000 && (cached.data === null || isMusic(cached.data.wiki, artist))) return cached.data;
+        let wiki = null;
+        try { wiki = await wikiArtistInfo(artist); } catch (e) {}
+        let facts = [];
+        if (wiki && wiki.qid) { try { facts = await wikidataFacts(wiki.qid); } catch (e) {} }
+        const plays = await radioPlays(artist);
+        const data = wiki ? { wiki, facts, plays } : (plays != null ? { wiki: null, facts: [], plays } : null);
+        wikiCache.set(key, { t: Date.now(), data });
+        return data;
     }
 
-    function renderArtist(name, info) {
+    function renderArtist(name, data) {
+        const photo = document.getElementById('dc-artist-photo');
         const nameEl = document.getElementById('dc-artist-name');
+        const descEl = document.getElementById('dc-artist-desc');
         const bio = document.getElementById('dc-artist-bio');
+        const factsEl = document.getElementById('dc-artist-facts');
         const links = document.getElementById('dc-artist-links');
-        if (!nameEl || !bio || !links) return;
+        if (!nameEl) return;
+        const wiki = data && data.wiki;
+        const img = wiki && wiki.thumb;
+        photo.innerHTML = img ? `<img src="${img}" alt="${name}" loading="lazy">` : `<span>${(name || '?').trim().slice(0, 1).toUpperCase()}</span>`;
+        photo.classList.toggle('empty', !img);
         nameEl.textContent = name;
-        if (info && info.extract) {
-            const text = (info.desc ? info.desc + ' — ' : '') + info.extract;
-            bio.textContent = text.length > 240 ? text.slice(0, 237).replace(/\s+\S*$/, '') + '…' : text;
+        descEl.textContent = (wiki && wiki.desc) ? wiki.desc : '';
+        if (wiki && wiki.extract) {
+            const text = wiki.extract;
+            bio.textContent = text.length > 560 ? text.slice(0, 557).replace(/\s+\S*$/, '') + '…' : text;
         } else {
-            bio.textContent = 'No biography found — open the artist on Last.fm.';
+            bio.textContent = 'No biography found — the artist played on Dublin Calling. Open Last.fm for more.';
         }
+        const chips = [];
+        if (data && data.plays != null) chips.push(`<span class="fact hot">${data.plays}&times; in 24h</span>`);
+        (data && data.facts || []).forEach(f => chips.push(`<span class="fact">${f}</span>`));
+        factsEl.innerHTML = chips.join('');
         links.innerHTML =
             `<a href="${lastfmUrl(name)}" target="_blank" rel="noopener">Last.fm <span aria-hidden="true">&#8599;</span></a>` +
-            (info && info.url ? `<a href="${info.url}" target="_blank" rel="noopener">Wikipedia <span aria-hidden="true">&#8599;</span></a>` : '');
+            (wiki && wiki.url ? `<a href="${wiki.url}" target="_blank" rel="noopener">Wikipedia <span aria-hidden="true">&#8599;</span></a>` : '');
     }
 
     async function updateArtist(name) {
         name = (name || '').trim();
         if (!name || name === artistState.current) return;
         artistState.current = name;
-        renderArtist(name, null);      // nome + link do Last.fm na hora
+        renderArtist(name, null);
         artistCardEl.classList.add('on');
         const token = ++artistState.token;
-        const info = await getArtistInfo(name);
-        if (token !== artistState.token) return;   // trocou de musica no meio
-        renderArtist(name, info);
+        const data = await getArtistInfo(name);
+        if (token !== artistState.token) return;
+        renderArtist(name, data);
     }
 
 });

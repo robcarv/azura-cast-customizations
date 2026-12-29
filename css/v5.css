@@ -376,31 +376,50 @@ main#main {
 
 /* ===== CARTAO DO ARTISTA (LATERAL ESQUERDA, >=1280px) ===== */
 .dc-artist {
-    position: fixed; left: 22px; top: 50%; width: 236px; z-index: 9997;
-    padding: 14px 16px; border-radius: 20px;
-    background: var(--glass); border: 1px solid var(--glass-border);
+    position: fixed; left: 22px; top: 50%; width: 300px; z-index: 9997;
+    display: flex; flex-direction: column; overflow: hidden;
+    max-height: calc(100vh - 150px);
+    border-radius: 22px; background: var(--glass); border: 1px solid var(--glass-border);
     backdrop-filter: blur(22px) saturate(130%); -webkit-backdrop-filter: blur(22px) saturate(130%);
-    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
     font-family: var(--font-stack); color: #fff;
     opacity: 0; transform: translate(-14px, -50%); pointer-events: none;
     transition: opacity 0.35s ease, transform 0.35s ease;
 }
 .dc-artist.on { opacity: 1; transform: translate(0, -50%); pointer-events: auto; }
-.dc-artist-title { font-size: 9px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-.dc-artist-name { font-size: 14px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; overflow-wrap: anywhere; }
-.dc-artist-bio {
-    font-size: 11.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.72);
-    display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden;
+.dc-artist-photo {
+    width: 100%; height: 158px; flex: none; overflow: hidden;
+    display: grid; place-items: center;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 55%, #10121a), #10121a);
 }
+.dc-artist-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: saturate(112%); }
+.dc-artist-photo span { font-size: 46px; font-weight: 800; color: rgba(255, 255, 255, 0.82); }
+.dc-artist-body { padding: 14px 16px 14px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.dc-artist-title { font-size: 9px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.dc-artist-name { font-size: 18px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+.dc-artist-desc { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 5px 0 8px; }
+.dc-artist-desc:empty { display: none; }
+.dc-artist-bio {
+    font-size: 12px; line-height: 1.5; color: rgba(255, 255, 255, 0.78);
+    display: -webkit-box; -webkit-line-clamp: 10; -webkit-box-orient: vertical; overflow: hidden;
+}
+.dc-artist-facts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.dc-artist-facts:empty { display: none; }
+.fact {
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 9px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.86);
+}
+.fact.hot { background: color-mix(in srgb, var(--accent) 30%, transparent); border-color: color-mix(in srgb, var(--accent) 60%, transparent); color: #fff; }
 .dc-artist-links {
-    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; padding-top: 9px;
+    display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; padding-top: 9px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 10px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
 }
 .dc-artist-links a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
 .dc-artist-links a:hover { color: #fff; border-bottom-color: var(--accent); }
 @media (max-width: 1279px) { .dc-artist { display: none; } }
-@media (min-width: 1280px) { main#main { padding-left: calc(236px + 52px) !important; } }
+@media (min-width: 1280px) { main#main { padding-left: calc(300px + 44px) !important; } }
 
 /* ===== SHEET PIX (MOBILE) ===== */
 #pix-sheet {

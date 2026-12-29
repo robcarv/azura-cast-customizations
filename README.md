@@ -13,7 +13,7 @@ customization.
 
 ---
 
-## Current version — v5.1 (Dec 2026)
+## Current version — v5.2 (Dec 2026)
 
 ### Layout
 - Fixed **topbar**: station mark + ON AIR dot, listener count, weather, Dublin clock.
@@ -27,11 +27,13 @@ customization.
 - **Mobile**: sidebar becomes a FAB with a PIX/Revolut bottom sheet (QR + copy button).
 
 ### Artist card (left side)
-- Floating panel on the left (desktop >=1280px) with the artist now playing, a short bio
-  from **Wikipedia** (CORS, no key) and a thin links row: **Last.fm ↗** always, **Wikipedia ↗**
-  when a page exists. Cached 24h per artist. Non-music pages are rejected (title must match
-  the artist and the description/extract must mention music). The Last.fm API itself returns
-  403 without a Pro subscription, so it is used as an outbound link only.
+- Floating panel on the left (desktop >=1280px) with the artist now playing: photo, one-line
+  description, bio (up to 10 lines), fact chips (type, since, country, genres, record label,
+  members) and a 24h radio play count from the portfolio `radio_artists.json`; thin links row
+  to **Last.fm ↗** and **Wikipedia ↗**. Data comes from **Wikipedia** + **Wikidata** (CORS, no
+  key), cached 24h per artist; non-music pages are rejected (title must match the artist and
+  the description/extract must mention music). The Last.fm API itself returns 403 without a
+  Pro subscription, so it is used as an outbound link only.
 
 ### Dynamic background
 - The current song's cover art is used as a blurred wallpaper (`#bg-a` / `#bg-b`,

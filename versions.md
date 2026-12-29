@@ -1,5 +1,15 @@
 # Histórico de Versões
 
+## v5.2 - Dec 2026
+### Alterado
+- Cartao do artista maior e mais informativo: 300px de largura, foto do artista (Wikipedia),
+  descricao em uma linha, bio de ate 10 linhas, chips de fatos (tipo, desde o ano, pais,
+  gravadora, generos, numero de integrantes) e "Xx em 24h" (estatistica do JSON publico
+  radio_artists.json do portfolio)
+- Dados estruturados via Wikidata (P31/P571/P495/P136/P264/P527) com resolucao de labels
+  por wbgetentities; cache 24h em localStorage (chave dc_wiki_v4_*)
+- Foto/avatar: usa thumbnail da Wikipedia e cai para a inicial do artista
+
 ## v5.1 - Dec 2026
 ### Adicionado
 - Cartao do artista na lateral esquerda (>=1280px): nome do artista tocando + biografia
