@@ -13,7 +13,7 @@ customization.
 
 ---
 
-## Current version — v5.5 (Dec 2026)
+## Current version — v5.6 (Dec 2026)
 
 ### Layout
 - Fixed **topbar**: station mark + ON AIR dot, listener count, weather, Dublin clock.

@@ -133,3 +133,10 @@
 
 ## v1.0 - Abr 2025
 - Versão inicial com ticker de notícias da Pitchfork
+
+## v5.6 - Dec 2026
+### Adicionado
+- Card `#dc-extras` abaixo do player com 3 abas: Lyrics (song.lyrics + LRCLIB, letra sincronizada
+  com linha atual destacada), Agenda · IE (radio_gigs.json: Eventbrite + 9 venues de Dublin +
+  lista curada) e Cultura (palavra irlandesa do dia, "on this day" Wikimedia, dica cultural de Dublin)
+- radio_culture.json / radio_gigs.json gerados por radio_gigs.py e radio_culture.py no cron

@@ -517,3 +517,48 @@ main#main {
 @media (prefers-reduced-motion: reduce) {
     #bg-tint, .mini-bar, .dc-live-dot, .glass-pill .red-dot, .ticker-wrapper, .coach-text, .floating-reaction { animation: none !important; }
 }
+
+/* ===== DC EXTRAS (letras / agenda / cultura) ===== */
+#dc-extras { width: min(860px, 100%) !important; margin: 18px auto 26px; }
+.dc-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+.dc-tabs::-webkit-scrollbar { display: none; }
+.dc-tab { border: 1px solid var(--glass-border); background: rgba(255, 255, 255, .06); color: #fff;
+    font: 700 11px/1 var(--font-stack); letter-spacing: .12em; text-transform: uppercase;
+    padding: 10px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.dc-tab[aria-selected="true"] { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05070c; }
+.dc-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dc-panel { background: var(--glass); border: 1px solid var(--glass-border); border-radius: 22px; padding: 16px 18px; }
+.dc-panel[hidden] { display: none; }
+.dc-note { font-size: 10.5px; color: var(--muted); margin-top: 8px; }
+.dc-lyrics-title { font-weight: 800; font-size: 15px; margin-bottom: 8px; }
+.dc-lyrics-artist { font-weight: 600; color: var(--muted); font-size: 12px; }
+.dc-lyrics-body { max-height: 320px; overflow-y: auto; font-size: 13px; line-height: 1.65; color: rgba(255, 255, 255, .82); white-space: pre-wrap; }
+.dc-lrc-line { padding: 2px 0; }
+.dc-lrc-line.now { color: #fff; font-weight: 700; }
+.dc-lyrics-src { font-size: 10px; color: var(--muted); margin-top: 8px; }
+.dc-gig-list { display: flex; flex-direction: column; gap: 6px; }
+.dc-gig { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: 14px;
+    text-decoration: none; color: #fff; background: rgba(255, 255, 255, .04); border: 1px solid transparent; }
+.dc-gig:hover, .dc-gig:focus-visible { background: rgba(255, 255, 255, .08); border-color: var(--glass-border); }
+.dc-gig-date { flex: none; display: flex; flex-direction: column; align-items: center; width: 40px; line-height: 1;
+    font-size: 9px; font-weight: 800; letter-spacing: .08em; color: var(--accent); }
+.dc-gig-date b { font-size: 17px; color: #fff; }
+.dc-gig-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.dc-gig-title { font-weight: 700; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-gig-sub { font-size: 10.5px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-gig-tag { flex: none; font-size: 8.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent); border-radius: 999px; padding: 3px 7px; }
+.dc-culture { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.dc-culture-block { min-width: 0; }
+.dc-culture-eyebrow { font-size: 9px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+.dc-culture-title { font-size: 17px; font-weight: 800; line-height: 1.15; margin-bottom: 4px; }
+.dc-culture-text { font-size: 12px; line-height: 1.5; color: rgba(255, 255, 255, .8); }
+.dc-culture-ex { color: var(--muted); display: block; margin-top: 3px; }
+.dc-culture-link { display: inline-block; margin-top: 6px; font-size: 10px; font-weight: 800; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--accent); text-decoration: none; }
+.dc-culture-link:hover { color: #fff; }
+@media (max-width: 720px) {
+    .dc-culture { grid-template-columns: 1fr; gap: 12px; }
+    .dc-panel { padding: 12px; border-radius: 16px; }
+    #dc-extras { margin: 12px auto 18px; }
+}

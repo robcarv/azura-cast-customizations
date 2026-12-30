@@ -59,3 +59,5 @@ EOF
 ```
 
 Paste the full base64 into `CONFIG.qr_pix` / `CONFIG.qr_rev` (prefix `data:image/png;base64,`).
+
+| 13 | `DC_LYRIC` + `dcUpdateLyrics` + `#dc-extras` | Card de abas abaixo do player: Lyrics (LRCLIB/get+search, parse LRC, linha atual via elapsed, cache `dc_lyrics_v1`), Agenda (fetch `radio_gigs.json`, cache 1h) e Cultura (fetch `radio_culture.json`, cache por data). |

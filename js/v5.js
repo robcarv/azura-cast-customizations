@@ -400,7 +400,225 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     loadNews();
 
-    // 9. DADOS DO AZURACAST (via evento "now-playing" do player) E CLIMA
+    // 13. DC EXTRAS: letras (LRCLIB), agenda de shows na Irlanda, card cultural
+    const DC_LYRIC = {
+        ttl: 7 * 24 * 3600 * 1000, max: 150,
+        _all() { try { return JSON.parse(localStorage.getItem('dc_lyrics_v1') || '{}'); } catch (e) { return {}; } },
+        _get(k) { const o = this._all()[k]; return (o && Date.now() - o.t < this.ttl) ? o.v : null; },
+        _set(k, v) {
+            const o = this._all(); o[k] = { t: Date.now(), v };
+            const keys = Object.keys(o);
+            if (keys.length > this.max) keys.sort((a, b) => o[a].t - o[b].t).slice(0, keys.length - this.max).forEach(x => delete o[x]);
+            try { localStorage.setItem('dc_lyrics_v1', JSON.stringify(o)); } catch (e) {}
+        },
+        norm(s) {
+            return String(s || '').toLowerCase()
+                .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ')
+                .replace(/\s+-\s+(remaster\w*|live|mono|stereo).*$/g, '')
+                .replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+        },
+        async fromLrclib(song, dur) {
+            const p = { artist_name: song.artist, track_name: song.title };
+            if (song.album) p.album_name = song.album;
+            if (dur > 0) p.duration = String(Math.round(dur));
+            try {
+                const r = await fetch('https://lrclib.net/api/get?' + new URLSearchParams(p), { signal: AbortSignal.timeout(5000) });
+                if (r.ok) { const d = await r.json(); if (d.syncedLyrics || d.plainLyrics) return d; }
+            } catch (e) {}
+            try {
+                const r2 = await fetch('https://lrclib.net/api/search?' + new URLSearchParams({ artist_name: song.artist, track_name: song.title }), { signal: AbortSignal.timeout(5000) });
+                if (r2.ok) {
+                    const list = await r2.json();
+                    const hit = (list || []).find(x => x.plainLyrics || x.syncedLyrics);
+                    if (hit) return hit;
+                    if ((list || []).some(x => x.instrumental)) return { instrumental: true };
+                }
+            } catch (e) {}
+            return null;
+        },
+        async lookup(song, dur) {
+            if (!song || !song.artist || !song.title) return null;
+            if (song.lyrics && song.lyrics.trim()) return { plain: song.lyrics.trim(), synced: '', source: 'azuracast' };
+            const k = this.norm(song.artist) + '|' + this.norm(song.title);
+            const c = this._get(k); if (c) return c;
+            const d = await this.fromLrclib(song, dur);
+            const v = d ? { synced: d.syncedLyrics || '', plain: d.plainLyrics || '', instrumental: !!d.instrumental, source: 'lrclib' } : { none: true };
+            this._set(k, v); return v;
+        }
+    };
+    function parseLrc(text) {
+        const out = [];
+        String(text || '').split(/\r?\n/).forEach(line => {
+            const m = line.match(/^((?:\[(\d+):(\d+(?:\.\d+)?)\])+)\s*(.*)$/);
+            if (!m) return;
+            m[1].split(/\]/).forEach(tag => {
+                const t = tag.match(/\[(\d+):(\d+(?:\.\d+)?)/); if (!t) return;
+                const txt = m[4].trim(); if (txt) out.push({ t: Number(t[1]) * 60 + Number(t[2]), text: txt });
+            });
+        });
+        return out.sort((a, b) => a.t - b.t);
+    }
+    let lyricState = { lines: [], plain: '', elapsed: 0, at: 0, songKey: '', timer: null };
+    function lyricTick() {
+        const panel = document.getElementById('dc-tab-lyrics');
+        if (!panel || panel.hidden || !lyricState.lines.length) return;
+        const t = lyricState.elapsed + (Date.now() - lyricState.at) / 1000;
+        let idx = -1;
+        for (let i = 0; i < lyricState.lines.length; i++) { if (lyricState.lines[i].t <= t) idx = i; else break; }
+        panel.querySelectorAll('.dc-lrc-line').forEach((el, i) => el.classList.toggle('now', i === idx));
+        const cur = panel.querySelector('.dc-lrc-line.now');
+        if (cur) cur.scrollIntoView({ block: 'nearest' });
+    }
+    function stopLyricTimer() { if (lyricState.timer) { clearInterval(lyricState.timer); lyricState.timer = null; } }
+    function dcUpdateLyrics(data) {
+        const np = data && data.now_playing, song = np && np.song; if (!song) return;
+        const key = (song.artist || '') + '|' + (song.title || '');
+        if (key === lyricState.songKey) { lyricState.elapsed = Number(np.elapsed) || 0; lyricState.at = Date.now(); return; }
+        lyricState.songKey = key; lyricState.lines = []; lyricState.plain = '';
+        lyricState.elapsed = Number(np.elapsed) || 0; lyricState.at = Date.now(); stopLyricTimer();
+        const box = document.getElementById('dc-tab-lyrics'); if (!box) return;
+        box.innerHTML = '<div class="dc-note">Searching lyrics...</div>';
+        DC_LYRIC.lookup(song, Number(np.duration) || 0).then(res => {
+            if (lyricState.songKey !== key) return;
+            const panel = document.getElementById('dc-tab-lyrics'); if (!panel) return;
+            if (!res || res.none || (!res.plain && !res.synced)) {
+                panel.innerHTML = '<div class="dc-note">No lyrics found for this track.</div>'; return;
+            }
+            if (!res.plain && !res.synced) { panel.innerHTML = '<div class="dc-note">Instrumental</div>'; return; }
+            if (res.synced) {
+                lyricState.lines = parseLrc(res.synced);
+                panel.innerHTML = '<div class="dc-lyrics-title">' + escHtml(song.title) + (song.artist ? ' <span class="dc-lyrics-artist">' + escHtml(song.artist) + '</span>' : '') + '</div>' +
+                    '<div class="dc-lyrics-body">' + lyricState.lines.map(l => '<div class="dc-lrc-line">' + escHtml(l.text) + '</div>').join('') + '</div>' +
+                    '<div class="dc-lyrics-src">Lyrics via LRCLIB</div>';
+                lyricState.timer = setInterval(lyricTick, 500); lyricTick();
+            } else {
+                panel.innerHTML = '<div class="dc-lyrics-title">' + escHtml(song.title) + (song.artist ? ' <span class="dc-lyrics-artist">' + escHtml(song.artist) + '</span>' : '') + '</div>' +
+                    '<div class="dc-lyrics-body plain">' + escHtml(res.plain) + '</div>' +
+                    '<div class="dc-lyrics-src">' + (res.source === 'azuracast' ? 'Lyrics (station media)' : 'Lyrics via LRCLIB') + '</div>';
+            }
+        });
+    }
+
+    // card de abas (#dc-extras) abaixo do player
+    const dcExtras = document.createElement('section');
+    dcExtras.id = 'dc-extras';
+    dcExtras.setAttribute('aria-label', 'More from Dublin Calling');
+    dcExtras.innerHTML = `
+        <div class="dc-tabs" role="tablist" aria-label="More from Dublin Calling">
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-lyrics" aria-controls="dc-tab-lyrics" aria-selected="true" tabindex="0" data-tab="lyrics">Lyrics</button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-gigs" aria-controls="dc-tab-gigs" aria-selected="false" tabindex="-1" data-tab="gigs">Agenda &middot; IE</button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-culture" aria-controls="dc-tab-culture" aria-selected="false" tabindex="-1" data-tab="culture">Cultura</button>
+        </div>
+        <div class="dc-panel" role="tabpanel" id="dc-tab-lyrics" aria-labelledby="dc-tab-btn-lyrics"><div class="dc-note">No song playing.</div></div>
+        <div class="dc-panel" role="tabpanel" id="dc-tab-gigs" aria-labelledby="dc-tab-btn-gigs" hidden><div class="dc-note">Loading gigs...</div></div>
+        <div class="dc-panel" role="tabpanel" id="dc-tab-culture" aria-labelledby="dc-tab-btn-culture" hidden><div class="dc-note">Loading culture...</div></div>`;
+    (function mountDcExtras() {
+        const host = document.getElementById('main');
+        if (host) host.appendChild(dcExtras); else document.body.appendChild(dcExtras);
+        const tabs = [...dcExtras.querySelectorAll('.dc-tab')];
+        const panels = { lyrics: 'dc-tab-lyrics', gigs: 'dc-tab-gigs', culture: 'dc-tab-culture' };
+        function selectTab(name, focus) {
+            tabs.forEach(t => {
+                const on = t.dataset.tab === name;
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+                if (on && focus) t.focus();
+            });
+            Object.keys(panels).forEach(k => { const el = document.getElementById(panels[k]); if (el) el.hidden = k !== name; });
+            if (name === 'gigs') dcLoadGigs();
+            if (name === 'culture') dcLoadCulture();
+        }
+        tabs.forEach(t => t.addEventListener('click', () => selectTab(t.dataset.tab, false)));
+        dcExtras.querySelector('.dc-tabs').addEventListener('keydown', (e) => {
+            const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                e.preventDefault(); selectTab(tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length].dataset.tab, true);
+            } else if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault(); selectTab(tabs[i].dataset.tab, true);
+            }
+        });
+        window.__dcSelectTab = selectTab;
+    })();
+
+    function dcLoadGigs(force) {
+        const box = document.getElementById('dc-tab-gigs'); if (!box) return;
+        let cache = null;
+        try { cache = JSON.parse(localStorage.getItem('dc_gigs_v1') || 'null'); } catch (e) {}
+        const fresh = cache && Date.now() - cache.t < 3600 * 1000;
+        if (fresh && !force) { dcRenderGigs(box, cache.items); return; }
+        if (box.dataset.loading === '1') return;
+        box.dataset.loading = '1';
+        fetch('https://robcarv.github.io/radio_gigs.json', { signal: AbortSignal.timeout(8000) })
+            .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
+            .then(d => {
+                const items = (d && d.items) || [];
+                try { localStorage.setItem('dc_gigs_v1', JSON.stringify({ t: Date.now(), items })); } catch (e) {}
+                dcRenderGigs(box, items);
+            })
+            .catch(() => { if (!box.querySelector('.dc-gig')) box.innerHTML = '<div class="dc-note">Gigs feed unavailable right now.</div>'; })
+            .finally(() => { box.dataset.loading = '0'; });
+    }
+    function dcRenderGigs(box, items) {
+        if (!items || !items.length) { box.innerHTML = '<div class="dc-note">No upcoming gigs listed.</div>'; return; }
+        const rows = items.slice(0, 8).map(it => {
+            let day = '', mon = '';
+            try {
+                const d = new Date(it.date + 'T12:00:00');
+                day = String(d.getDate());
+                mon = d.toLocaleString('en-GB', { month: 'short' }).toUpperCase();
+            } catch (e) {}
+            const href = /^https?:\/\//.test(it.url || '') ? it.url : 'https://www.eventbrite.ie/d/ireland--dublin/music--events/';
+            return `<a class="dc-gig" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">` +
+                `<span class="dc-gig-date"><b>${escHtml(day)}</b>${escHtml(mon)}</span>` +
+                `<span class="dc-gig-main"><span class="dc-gig-title">${escHtml(it.title || '')}</span>` +
+                `<span class="dc-gig-sub">${escHtml(it.venue || '')}${it.city ? ' &middot; ' + escHtml(it.city) : ''}${it.time ? ' &middot; ' + escHtml(it.time) : ''}</span></span>` +
+                (it.radar ? '<span class="dc-gig-tag">Your artist</span>' : '') + '</a>';
+        }).join('');
+        box.innerHTML = '<div class="dc-gig-list">' + rows + '</div>' +
+            '<div class="dc-note">Next ' + Math.min(8, items.length) + ' of ' + items.length + ' shows · Eventbrite + Dublin venues + curated picks</div>';
+    }
+    function dcLoadCulture(force) {
+        const box = document.getElementById('dc-tab-culture'); if (!box) return;
+        const today = new Date().toISOString().slice(0, 10);
+        const key = 'dc_culture_v1_' + today;
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) {}
+        if (cached && !force) { dcRenderCulture(box, cached); return; }
+        if (box.dataset.loading === '1') return;
+        box.dataset.loading = '1';
+        fetch('https://robcarv.github.io/radio_culture.json', { signal: AbortSignal.timeout(8000) })
+            .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
+            .then(d => { try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) {} dcRenderCulture(box, d); })
+            .catch(() => { if (!box.querySelector('.dc-culture-block')) box.innerHTML = '<div class="dc-note">Culture feed unavailable right now.</div>'; })
+            .finally(() => { box.dataset.loading = '0'; });
+    }
+    function dcRenderCulture(box, d) {
+        if (!d) { box.innerHTML = '<div class="dc-note">Culture feed unavailable right now.</div>'; return; }
+        let html = '';
+        if (d.word) {
+            const w = d.word;
+            html += '<div class="dc-culture-block"><div class="dc-culture-eyebrow">Gaeilge &middot; Irish word</div>' +
+                '<div class="dc-culture-title">' + escHtml(w.word) + '</div>' +
+                '<div class="dc-culture-text">' + escHtml(w.en || '') + (w.example ? ' <span class="dc-culture-ex">' + escHtml(w.example) + '</span>' : '') + '</div>' +
+                (w.link ? '<a class="dc-culture-link" href="' + escHtml(w.link) + '" target="_blank" rel="noopener noreferrer">teanglann.ie &nearr;</a>' : '') + '</div>';
+        }
+        if (d.onthisday) {
+            const o = d.onthisday;
+            html += '<div class="dc-culture-block"><div class="dc-culture-eyebrow">On this day' + (o.year ? ' &middot; ' + escHtml(String(o.year)) : '') + '</div>' +
+                '<div class="dc-culture-text">' + escHtml(o.text || '') + '</div>' +
+                (o.link ? '<a class="dc-culture-link" href="' + escHtml(o.link) + '" target="_blank" rel="noopener noreferrer">Wikipedia &nearr;</a>' : '') + '</div>';
+        }
+        if (d.pick) {
+            const p = d.pick;
+            html += '<div class="dc-culture-block"><div class="dc-culture-eyebrow">Dublin pick' + (p.free ? ' &middot; free' : '') + '</div>' +
+                '<div class="dc-culture-title">' + escHtml(p.title || '') + '</div>' +
+                '<div class="dc-culture-text">' + escHtml(p.blurb || '') + '</div>' +
+                (p.link ? '<a class="dc-culture-link" href="' + escHtml(p.link) + '" target="_blank" rel="noopener noreferrer">More &nearr;</a>' : '') + '</div>';
+        }
+        box.innerHTML = html ? '<div class="dc-culture">' + html + '</div>' : '<div class="dc-note">No culture data today.</div>';
+    }
+
+    // 9. DADOS DO AZURACAST (via evento "now-playing" do player) E CLIMA (via evento "now-playing" do player) E CLIMA
     function renderNp(data) {
         const countEl = document.getElementById('listener-count');
         const historyEl = document.getElementById('history-container');
@@ -426,6 +644,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 setBackdrop(data.now_playing.song.art, seed);
                 accentFromArt(data.now_playing.song.art, seed);
             }
+            dcUpdateLyrics(data);
         }
     }
 
