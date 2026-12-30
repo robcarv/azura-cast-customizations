@@ -15,7 +15,7 @@ const CONFIG = {
 |---|--------|--------------|
 | 1 | `ICONS` | Inline SVG/base64 icons (PIX, Revolut) + Font Awesome classes for social buttons. |
 | 2 | `showToast` | Small toast (`role=status`) used by copy actions; replaces `alert()`. |
-| 2b | `sameOrigin()` + `setBackdrop()` | Creates `#bg-a/#bg-b` layers and crossfades the current cover art (URL rewritten to the page origin so it is same-origin). |
+| 2b | `sameOrigin()` + `setBackdrop()` | Creates `#bg-a/#bg-b` layers and crossfades the current cover art (URL rewritten to the page origin so it is same-origin). `resolveArt()` follows the `/art/<hash>` redirect to detect the generic placeholder (`generic_song`/`generic_album`); when the track has no art, `genGradient(seed)` paints a vivid HSL gradient hashed from `artist|title` and `accentFromArt()` takes `--accent` from that hue. |
 | 3 | Topbar | Builds `.dc-topbar`: brand, ON AIR dot, `#listener-count`, `#weather-text`, `#dc-clock` (Dublin time, `Intl`). |
 | 4 | Guide overlay + coach mark | "Support us!" hint and a small guide card (`#guide-overlay`). `openGuide` is kept as an alias of `openPixSheet`. |
 | 5 | Reactions / share | `sendReaction()` floating emoji, `shareStation()` (Web Share API with WhatsApp fallback). |

@@ -55,14 +55,31 @@ document.addEventListener('DOMContentLoaded', function() {
     }
     let bgFront = 'bg-a';
     let lastArtUrl = '';
-    function setBackdrop(url) {
+    // arte ausente vira o generico azul do AzuraCast (redirect p/ generic_song/album):
+    // nesse caso pinta um gradiente vivo derivado de artista|titulo
+    const seedHash = (s) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+    const genGradient = (seed) => {
+        const h1 = seedHash(seed) % 360, h2 = (h1 + 45 + (seedHash(seed + '#') % 120)) % 360;
+        return `radial-gradient(62vmax 62vmax at 16% 18%, hsl(${h1} 88% 56%), transparent 62%), radial-gradient(54vmax 54vmax at 84% 80%, hsl(${h2} 82% 46%), transparent 64%), linear-gradient(135deg, hsl(${h1} 55% 13%), hsl(${h2} 55% 7%))`;
+    };
+    const artMeta = new Map();
+    async function resolveArt(url) {
+        if (artMeta.has(url)) return artMeta.get(url);
+        let m = { placeholder: false };
+        try { const r = await fetch(url); m = { placeholder: /\/generic_(song|album)[-.]/.test(r.url) }; } catch (e) {}
+        artMeta.set(url, m);
+        return m;
+    }
+    async function setBackdrop(url, seed) {
         const u = sameOrigin(url);
-        if (!u || u === lastArtUrl) return;
-        lastArtUrl = u;
+        const key = u + '|' + (seed || '');
+        if (!u || key === lastArtUrl) return;
+        lastArtUrl = key;
+        const meta = await resolveArt(u);
         const next = bgFront === 'bg-a' ? 'bg-b' : 'bg-a';
         const el = document.getElementById(next);
         if (!el) return;
-        el.style.backgroundImage = `url("${u}")`;
+        el.style.backgroundImage = meta.placeholder ? genGradient(seed || u) : `url("${u}")`;
         el.classList.add('show');
         const prev = document.getElementById(bgFront);
         if (prev) prev.classList.remove('show');
@@ -405,18 +422,25 @@ document.addEventListener('DOMContentLoaded', function() {
         if (data.now_playing && data.now_playing.song) {
             updateArtist(data.now_playing.song.artist);
             if (data.now_playing.song.art) {
-                setBackdrop(data.now_playing.song.art);
-                accentFromArt(data.now_playing.song.art);
+                const seed = `${data.now_playing.song.artist || ''}|${data.now_playing.song.title || ''}`;
+                setBackdrop(data.now_playing.song.art, seed);
+                accentFromArt(data.now_playing.song.art, seed);
             }
         }
     }
 
     // cor de destaque pela capa (canvas local; se falhar por CORS mantem o tema)
     let lastArt = '';
-    function accentFromArt(url) {
+    async function accentFromArt(url, seed) {
         if (url === lastArt) return;
         lastArt = url;
         url = sameOrigin(url);
+        if ((await resolveArt(url)).placeholder) {
+            document.body.style.setProperty('--accent', `hsl(${seedHash(seed || url) % 360} 85% 62%)`);
+            document.body.style.removeProperty('--accent-2');
+            return;
+        }
+        document.body.style.removeProperty('--accent-2');
         const img = new Image();
         img.crossOrigin = 'anonymous';
         img.onload = () => {

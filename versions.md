@@ -1,5 +1,14 @@
 # Histórico de Versões
 
+## v5.5 - Dec 2026
+### Alterado
+- Backdrop visível: capa em tela cheia quase nítida (`blur(1px)`, brightness .85, scale 1.03) no lugar do
+  `blur(58px)`; scrim virou vinheta leve (topo/base) e `#bg-tint` caiu de opacity .55 para .22 — a arte
+  da música agora aparece de verdade em vez de um borrão azul
+- Faixas sem capa (o AzuraCast devolve o placeholder `generic_song/album` azul) passam a usar um gradiente
+  vivo derivado de `artista|titulo` (hash FNV → 2 radiais HSL + base escura), e o `--accent` acompanha o matiz
+  gerado; o fundo muda a cada música mesmo sem arte embarcada
+
 ## v5.4 - Dec 2026
 ### Adicionado
 - "Support Us": icones oficiais do Pix (Simple Icons) e Revolut no cartao, abas, badge do QR e FAB
