@@ -567,3 +567,27 @@ main#main {
     .dc-panel { padding: 12px; border-radius: 16px; min-height: 0; }
     #dc-extras { margin: 12px auto 18px; }
 }
+
+/* ===== DC EXTRAS: coluna a esquerda do player em telas largas (>=1600px) ===== */
+@media (min-width: 1600px) {
+    [data-bs-theme] body.page-minimal main#main {
+        display: grid !important; grid-template-columns: 300px 860px !important; column-gap: 18px;
+        justify-content: center !important; align-items: start !important;
+    }
+    #main > .dc-banner { grid-column: 2; grid-row: 1; }
+    #main .public-page { grid-column: 2; grid-row: 2; }
+    #main > #dc-extras {
+        grid-column: 1; grid-row: 1 / span 2; order: 0; position: sticky; top: 86px; margin: 0 !important;
+        padding: 14px; border-radius: var(--radius); background: var(--glass); border: 1px solid var(--glass-border);
+        backdrop-filter: blur(22px) saturate(130%); -webkit-backdrop-filter: blur(22px) saturate(130%);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, .5); max-height: calc(100vh - 86px - var(--bar-height) - 44px);
+        overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--accent) transparent;
+    }
+    #dc-extras .dc-card { flex-direction: column; gap: 10px; }
+    #dc-extras .dc-tabs { flex-direction: row; width: 100%; }
+    #dc-extras .dc-tab { flex: 1 1 0; padding: 8px 6px; font-size: 9.5px; border-radius: 12px; text-align: center; }
+    #dc-extras .dc-body { width: 100%; }
+    #dc-extras .dc-panel { background: transparent; border: 0; border-radius: 0; padding: 0; min-height: 0; }
+    #dc-extras .dc-culture { grid-template-columns: 1fr; gap: 12px; }
+    #dc-extras .dc-lyrics-body { max-height: 30vh; }
+}
