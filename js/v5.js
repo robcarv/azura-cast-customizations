@@ -477,14 +477,14 @@ document.addEventListener('DOMContentLoaded', function() {
         lyricState.songKey = key; lyricState.lines = []; lyricState.plain = '';
         lyricState.elapsed = Number(np.elapsed) || 0; lyricState.at = Date.now(); stopLyricTimer();
         const box = document.getElementById('dc-tab-lyrics'); if (!box) return;
-        box.innerHTML = '<div class="dc-note">Searching lyrics...</div>';
+        box.innerHTML = dcEmpty('lyrics', 'Searching lyrics', 'Looking this track up in the station library and LRCLIB.');
         DC_LYRIC.lookup(song, Number(np.duration) || 0).then(res => {
             if (lyricState.songKey !== key) return;
             const panel = document.getElementById('dc-tab-lyrics'); if (!panel) return;
             if (!res || res.none || (!res.plain && !res.synced)) {
-                panel.innerHTML = '<div class="dc-note">No lyrics found for this track.</div>'; return;
+                panel.innerHTML = dcEmpty('lyrics', 'No lyrics for this track', 'Instrumental, or not in the LRCLIB database.'); return;
             }
-            if (!res.plain && !res.synced) { panel.innerHTML = '<div class="dc-note">Instrumental</div>'; return; }
+            if (!res.plain && !res.synced) { panel.innerHTML = dcEmpty('lyrics', 'Instrumental', 'No lyrics here — just enjoy the tune.'); return; }
             if (res.synced) {
                 lyricState.lines = parseLrc(res.synced);
                 panel.innerHTML = '<div class="dc-lyrics-eyebrow">Now singing</div>' +
@@ -512,6 +512,7 @@ document.addEventListener('DOMContentLoaded', function() {
         gigs: '<svg class="dc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
         culture: '<svg class="dc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
     };
+    const dcEmpty = (kind, title, msg) => '<div class="dc-empty">' + DC_ICONS[kind] + '<b>' + title + '</b><span>' + msg + '</span></div>';
     dcExtras.innerHTML = `
     <div class="dc-card">
         <div class="dc-head"><span class="dc-head-title"><i class="dc-head-dot"></i>Dublin Calling</span><span class="dc-head-sub">Extra</span></div>
@@ -521,9 +522,9 @@ document.addEventListener('DOMContentLoaded', function() {
             <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-culture" aria-controls="dc-tab-culture" aria-selected="false" tabindex="-1" data-tab="culture">${DC_ICONS.culture}<span>Culture</span></button>
         </div>
         <div class="dc-body">
-            <div class="dc-panel" role="tabpanel" id="dc-tab-lyrics" aria-labelledby="dc-tab-btn-lyrics"><div class="dc-note">No song playing.</div></div>
-            <div class="dc-panel" role="tabpanel" id="dc-tab-gigs" aria-labelledby="dc-tab-btn-gigs" hidden><div class="dc-note">Loading gigs...</div></div>
-            <div class="dc-panel" role="tabpanel" id="dc-tab-culture" aria-labelledby="dc-tab-btn-culture" hidden><div class="dc-note">Loading culture...</div></div>
+            <div class="dc-panel" role="tabpanel" id="dc-tab-lyrics" aria-labelledby="dc-tab-btn-lyrics">${dcEmpty('lyrics', 'No song playing', 'Lyrics appear here when a track is on air.')}</div>
+            <div class="dc-panel" role="tabpanel" id="dc-tab-gigs" aria-labelledby="dc-tab-btn-gigs" hidden>${dcEmpty('gigs', 'Loading gigs', 'Fetching upcoming shows around Dublin.')}</div>
+            <div class="dc-panel" role="tabpanel" id="dc-tab-culture" aria-labelledby="dc-tab-btn-culture" hidden>${dcEmpty('culture', 'Loading culture', 'Fetching today&rsquo;s Irish word, history and Dublin pick.')}</div>
         </div>
     </div>`;
     (function mountDcExtras() {
@@ -569,11 +570,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 try { localStorage.setItem('dc_gigs_v1', JSON.stringify({ t: Date.now(), items })); } catch (e) {}
                 dcRenderGigs(box, items);
             })
-            .catch(() => { if (!box.querySelector('.dc-gig')) box.innerHTML = '<div class="dc-note">Gigs feed unavailable right now.</div>'; })
+            .catch(() => { if (!box.querySelector('.dc-gig')) box.innerHTML = dcEmpty('gigs', 'Gigs feed unavailable', 'Try again in a few minutes.'); })
             .finally(() => { box.dataset.loading = '0'; });
     }
     function dcRenderGigs(box, items) {
-        if (!items || !items.length) { box.innerHTML = '<div class="dc-note">No upcoming gigs listed.</div>'; return; }
+        if (!items || !items.length) { box.innerHTML = dcEmpty('gigs', 'No upcoming gigs listed', 'Check back soon for new shows.'); return; }
         const rows = items.slice(0, 8).map(it => {
             let day = '', mon = '';
             try {
@@ -604,11 +605,11 @@ document.addEventListener('DOMContentLoaded', function() {
         fetch('https://robcarv.github.io/radio_culture.json', { signal: AbortSignal.timeout(8000) })
             .then(r => r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)))
             .then(d => { try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) {} dcRenderCulture(box, d); })
-            .catch(() => { if (!box.querySelector('.dc-culture-block')) box.innerHTML = '<div class="dc-note">Culture feed unavailable right now.</div>'; })
+            .catch(() => { if (!box.querySelector('.dc-culture-block')) box.innerHTML = dcEmpty('culture', 'Culture feed unavailable', 'Try again in a few minutes.'); })
             .finally(() => { box.dataset.loading = '0'; });
     }
     function dcRenderCulture(box, d) {
-        if (!d) { box.innerHTML = '<div class="dc-note">Culture feed unavailable right now.</div>'; return; }
+        if (!d) { box.innerHTML = dcEmpty('culture', 'Culture feed unavailable', 'Try again in a few minutes.'); return; }
         let html = '';
         if (d.word) {
             const w = d.word;
@@ -630,7 +631,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 '<div class="dc-culture-text">' + escHtml(p.blurb || '') + '</div>' +
                 (p.link ? '<a class="dc-culture-link" href="' + escHtml(p.link) + '" target="_blank" rel="noopener noreferrer">More &nearr;</a>' : '') + '</div>';
         }
-        box.innerHTML = html ? '<div class="dc-culture">' + html + '</div>' : '<div class="dc-note">No culture data today.</div>';
+        box.innerHTML = html ? '<div class="dc-culture">' + html + '</div>' : dcEmpty('culture', 'No culture data today', 'A fresh pick lands tomorrow.');
     }
 
     // 9. DADOS DO AZURACAST (via evento "now-playing" do player) E CLIMA (via evento "now-playing" do player) E CLIMA

@@ -547,6 +547,11 @@ main#main {
 .dc-panel { padding: 2px; }
 .dc-panel[hidden] { display: none; }
 .dc-note { font-size: 11px; color: var(--muted); padding: 6px 0; }
+.dc-empty { min-height: 190px; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 7px; text-align: center; color: var(--muted); padding: 10px 6px; }
+.dc-empty .dc-ico { width: 26px; height: 26px; color: color-mix(in srgb, var(--accent) 75%, transparent); margin-bottom: 2px; }
+.dc-empty b { color: #fff; font-size: 12.5px; font-weight: 800; }
+.dc-empty span { font-size: 11px; line-height: 1.45; max-width: 30ch; }
 
 /* lyrics */
 .dc-lyrics-eyebrow { font: 800 8.5px/1 var(--font-stack); letter-spacing: .18em; text-transform: uppercase;
@@ -574,11 +579,12 @@ main#main {
 .dc-gig-date b { font-size: 18px; font-weight: 800; color: #fff; }
 .dc-gig-date i { font-style: normal; font-size: 8.5px; font-weight: 800; letter-spacing: .12em; color: var(--accent); }
 .dc-gig-main { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.dc-gig-title { font-weight: 700; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dc-gig-title { font-weight: 700; font-size: 12.5px; line-height: 1.25; overflow: hidden; display: -webkit-box;
+    -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .dc-gig-sub { font-size: 10px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dc-gig-tag { flex: none; font-size: 8px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+.dc-gig-tag { flex: none; font-size: 9px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
     color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
-    border-radius: 999px; padding: 3px 6px; }
+    border-radius: 999px; padding: 4px 7px; }
 .dc-gig-arrow { flex: none; color: var(--muted); font-size: 13px; opacity: .6;
     transition: opacity .15s ease, color .15s; }
 .dc-gig:hover .dc-gig-arrow { opacity: 1; color: var(--accent); }
@@ -603,6 +609,7 @@ main#main {
 }
 @media (max-width: 760px) {
     #dc-extras { margin: 12px auto 18px; }
+    .dc-empty { min-height: 140px; }
     .dc-card { padding: 12px; border-radius: 20px; gap: 10px; }
     .dc-body { min-height: 0; }
     .dc-tab { font-size: 9px; gap: 4px; padding: 8px 4px; }
