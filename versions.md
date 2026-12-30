@@ -142,3 +142,4 @@
 - radio_culture.json / radio_gigs.json gerados por radio_gigs.py e radio_culture.py no cron
 - Abas de `#dc-extras` em coluna a esquerda (desktop; linha no mobile) e labels em ingles: Lyrics, Gigs · IE, Culture
 - Em telas >= 1600px `#dc-extras` vira coluna sticky de 300px a ESQUERDA do banner/player (main#main em grid 300/860); abaixo disso volta ao card inline abaixo do player
+- Redesign do card: header "Dublin Calling · Extra" com dot accent, tabs em segmented control com icones SVG (Lyrics/Gigs/Culture), painel de altura fixa (330px, scroll interno) no modo coluna, cards de show com chip de data e seta no hover, blocos de cultura em cards; grid 2 col de gigs e 3 col de cultura no modo inline

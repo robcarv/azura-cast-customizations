@@ -487,12 +487,16 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!res.plain && !res.synced) { panel.innerHTML = '<div class="dc-note">Instrumental</div>'; return; }
             if (res.synced) {
                 lyricState.lines = parseLrc(res.synced);
-                panel.innerHTML = '<div class="dc-lyrics-title">' + escHtml(song.title) + (song.artist ? ' <span class="dc-lyrics-artist">' + escHtml(song.artist) + '</span>' : '') + '</div>' +
+                panel.innerHTML = '<div class="dc-lyrics-eyebrow">Now singing</div>' +
+                    '<div class="dc-lyrics-title">' + escHtml(song.title) + '</div>' +
+                    (song.artist ? '<div class="dc-lyrics-artist">' + escHtml(song.artist) + '</div>' : '') +
                     '<div class="dc-lyrics-body">' + lyricState.lines.map(l => '<div class="dc-lrc-line">' + escHtml(l.text) + '</div>').join('') + '</div>' +
                     '<div class="dc-lyrics-src">Lyrics via LRCLIB</div>';
                 lyricState.timer = setInterval(lyricTick, 500); lyricTick();
             } else {
-                panel.innerHTML = '<div class="dc-lyrics-title">' + escHtml(song.title) + (song.artist ? ' <span class="dc-lyrics-artist">' + escHtml(song.artist) + '</span>' : '') + '</div>' +
+                panel.innerHTML = '<div class="dc-lyrics-eyebrow">Now singing</div>' +
+                    '<div class="dc-lyrics-title">' + escHtml(song.title) + '</div>' +
+                    (song.artist ? '<div class="dc-lyrics-artist">' + escHtml(song.artist) + '</div>' : '') +
                     '<div class="dc-lyrics-body plain">' + escHtml(res.plain) + '</div>' +
                     '<div class="dc-lyrics-src">' + (res.source === 'azuracast' ? 'Lyrics (station media)' : 'Lyrics via LRCLIB') + '</div>';
             }
@@ -503,12 +507,18 @@ document.addEventListener('DOMContentLoaded', function() {
     const dcExtras = document.createElement('section');
     dcExtras.id = 'dc-extras';
     dcExtras.setAttribute('aria-label', 'More from Dublin Calling');
+    const DC_ICONS = {
+        lyrics: '<svg class="dc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+        gigs: '<svg class="dc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>',
+        culture: '<svg class="dc-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>'
+    };
     dcExtras.innerHTML = `
     <div class="dc-card">
+        <div class="dc-head"><span class="dc-head-title"><i class="dc-head-dot"></i>Dublin Calling</span><span class="dc-head-sub">Extra</span></div>
         <div class="dc-tabs" role="tablist" aria-label="More from Dublin Calling">
-            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-lyrics" aria-controls="dc-tab-lyrics" aria-selected="true" tabindex="0" data-tab="lyrics">Lyrics</button>
-            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-gigs" aria-controls="dc-tab-gigs" aria-selected="false" tabindex="-1" data-tab="gigs">Gigs &middot; IE</button>
-            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-culture" aria-controls="dc-tab-culture" aria-selected="false" tabindex="-1" data-tab="culture">Culture</button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-lyrics" aria-controls="dc-tab-lyrics" aria-selected="true" tabindex="0" data-tab="lyrics">${DC_ICONS.lyrics}<span>Lyrics</span></button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-gigs" aria-controls="dc-tab-gigs" aria-selected="false" tabindex="-1" data-tab="gigs">${DC_ICONS.gigs}<span>Gigs</span></button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-culture" aria-controls="dc-tab-culture" aria-selected="false" tabindex="-1" data-tab="culture">${DC_ICONS.culture}<span>Culture</span></button>
         </div>
         <div class="dc-body">
             <div class="dc-panel" role="tabpanel" id="dc-tab-lyrics" aria-labelledby="dc-tab-btn-lyrics"><div class="dc-note">No song playing.</div></div>
@@ -573,10 +583,11 @@ document.addEventListener('DOMContentLoaded', function() {
             } catch (e) {}
             const href = /^https?:\/\//.test(it.url || '') ? it.url : 'https://www.eventbrite.ie/d/ireland--dublin/music--events/';
             return `<a class="dc-gig" href="${escHtml(href)}" target="_blank" rel="noopener noreferrer">` +
-                `<span class="dc-gig-date"><b>${escHtml(day)}</b>${escHtml(mon)}</span>` +
+                `<span class="dc-gig-date"><b>${escHtml(day)}</b><i>${escHtml(mon)}</i></span>` +
                 `<span class="dc-gig-main"><span class="dc-gig-title">${escHtml(it.title || '')}</span>` +
                 `<span class="dc-gig-sub">${escHtml(it.venue || '')}${it.city ? ' &middot; ' + escHtml(it.city) : ''}${it.time ? ' &middot; ' + escHtml(it.time) : ''}</span></span>` +
-                (it.radar ? '<span class="dc-gig-tag">Your artist</span>' : '') + '</a>';
+                (it.radar ? '<span class="dc-gig-tag">Your artist</span>' : '') +
+                '<span class="dc-gig-arrow" aria-hidden="true">&nearr;</span></a>';
         }).join('');
         box.innerHTML = '<div class="dc-gig-list">' + rows + '</div>' +
             '<div class="dc-note">Next ' + Math.min(8, items.length) + ' of ' + items.length + ' shows · Eventbrite + Dublin venues + curated picks</div>';
