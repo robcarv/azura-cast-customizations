@@ -504,14 +504,18 @@ document.addEventListener('DOMContentLoaded', function() {
     dcExtras.id = 'dc-extras';
     dcExtras.setAttribute('aria-label', 'More from Dublin Calling');
     dcExtras.innerHTML = `
+    <div class="dc-card">
         <div class="dc-tabs" role="tablist" aria-label="More from Dublin Calling">
             <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-lyrics" aria-controls="dc-tab-lyrics" aria-selected="true" tabindex="0" data-tab="lyrics">Lyrics</button>
-            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-gigs" aria-controls="dc-tab-gigs" aria-selected="false" tabindex="-1" data-tab="gigs">Agenda &middot; IE</button>
-            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-culture" aria-controls="dc-tab-culture" aria-selected="false" tabindex="-1" data-tab="culture">Cultura</button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-gigs" aria-controls="dc-tab-gigs" aria-selected="false" tabindex="-1" data-tab="gigs">Gigs &middot; IE</button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-culture" aria-controls="dc-tab-culture" aria-selected="false" tabindex="-1" data-tab="culture">Culture</button>
         </div>
-        <div class="dc-panel" role="tabpanel" id="dc-tab-lyrics" aria-labelledby="dc-tab-btn-lyrics"><div class="dc-note">No song playing.</div></div>
-        <div class="dc-panel" role="tabpanel" id="dc-tab-gigs" aria-labelledby="dc-tab-btn-gigs" hidden><div class="dc-note">Loading gigs...</div></div>
-        <div class="dc-panel" role="tabpanel" id="dc-tab-culture" aria-labelledby="dc-tab-btn-culture" hidden><div class="dc-note">Loading culture...</div></div>`;
+        <div class="dc-body">
+            <div class="dc-panel" role="tabpanel" id="dc-tab-lyrics" aria-labelledby="dc-tab-btn-lyrics"><div class="dc-note">No song playing.</div></div>
+            <div class="dc-panel" role="tabpanel" id="dc-tab-gigs" aria-labelledby="dc-tab-btn-gigs" hidden><div class="dc-note">Loading gigs...</div></div>
+            <div class="dc-panel" role="tabpanel" id="dc-tab-culture" aria-labelledby="dc-tab-btn-culture" hidden><div class="dc-note">Loading culture...</div></div>
+        </div>
+    </div>`;
     (function mountDcExtras() {
         const host = document.getElementById('main');
         if (host) host.appendChild(dcExtras); else document.body.appendChild(dcExtras);

@@ -140,3 +140,4 @@
   com linha atual destacada), Agenda · IE (radio_gigs.json: Eventbrite + 9 venues de Dublin +
   lista curada) e Cultura (palavra irlandesa do dia, "on this day" Wikimedia, dica cultural de Dublin)
 - radio_culture.json / radio_gigs.json gerados por radio_gigs.py e radio_culture.py no cron
+- Abas de `#dc-extras` em coluna a esquerda (desktop; linha no mobile) e labels em ingles: Lyrics, Gigs · IE, Culture
