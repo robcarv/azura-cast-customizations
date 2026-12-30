@@ -602,8 +602,8 @@ main#main {
     text-transform: uppercase; color: var(--accent); text-decoration: none; }
 .dc-culture-link:hover { color: #fff; }
 
-/* inline mode (below player, 761-1599px): culture em 3 colunas */
-@media (min-width: 761px) and (max-width: 1599px) {
+/* inline card abaixo do player (>=761px): cultura em 3 colunas, gigs em 2 */
+@media (min-width: 761px) {
     .dc-culture { grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .dc-gig-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
@@ -614,19 +614,4 @@ main#main {
     .dc-body { min-height: 0; }
     .dc-tab { font-size: 9px; gap: 4px; padding: 8px 4px; }
     .dc-tab .dc-ico { width: 12px; height: 12px; }
-}
-
-/* ===== DC EXTRAS: coluna a esquerda do player em telas largas (>=1600px) ===== */
-@media (min-width: 1600px) {
-    [data-bs-theme] body.page-minimal main#main {
-        display: grid !important; grid-template-columns: 300px 860px !important; column-gap: 18px;
-        justify-content: center !important; align-items: start !important; align-content: start !important;
-    }
-    #main > .dc-banner { grid-column: 2; grid-row: 1; }
-    #main .public-page { grid-column: 2; grid-row: 2; }
-    #main > #dc-extras { grid-column: 1; grid-row: 1 / span 2; order: 0; position: sticky; top: 86px; margin: 0 !important;
-        max-height: calc(100vh - 86px - var(--bar-height) - 44px); overflow-y: auto;
-        scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
-    .dc-culture { grid-template-columns: 1fr; }
-    .dc-body { height: 330px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
 }
