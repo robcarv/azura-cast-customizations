@@ -517,13 +517,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="dc-card">
         <div class="dc-head"><span class="dc-head-title"><i class="dc-head-dot"></i>Dublin Calling</span><span class="dc-head-sub">Extra</span></div>
         <div class="dc-tabs" role="tablist" aria-label="More from Dublin Calling">
-            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-lyrics" aria-controls="dc-tab-lyrics" aria-selected="true" tabindex="0" data-tab="lyrics">${DC_ICONS.lyrics}<span>Lyrics</span></button>
-            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-gigs" aria-controls="dc-tab-gigs" aria-selected="false" tabindex="-1" data-tab="gigs">${DC_ICONS.gigs}<span>Gigs</span></button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-lyrics" aria-controls="dc-tab-lyrics" aria-selected="false" tabindex="-1" data-tab="lyrics">${DC_ICONS.lyrics}<span>Lyrics</span></button>
+            <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-gigs" aria-controls="dc-tab-gigs" aria-selected="true" tabindex="0" data-tab="gigs">${DC_ICONS.gigs}<span>Gigs</span></button>
             <button class="dc-tab" role="tab" type="button" id="dc-tab-btn-culture" aria-controls="dc-tab-culture" aria-selected="false" tabindex="-1" data-tab="culture">${DC_ICONS.culture}<span>Culture</span></button>
         </div>
         <div class="dc-body">
-            <div class="dc-panel" role="tabpanel" id="dc-tab-lyrics" aria-labelledby="dc-tab-btn-lyrics">${dcEmpty('lyrics', 'No song playing', 'Lyrics appear here when a track is on air.')}</div>
-            <div class="dc-panel" role="tabpanel" id="dc-tab-gigs" aria-labelledby="dc-tab-btn-gigs" hidden>${dcEmpty('gigs', 'Loading gigs', 'Fetching upcoming shows around Dublin.')}</div>
+            <div class="dc-panel" role="tabpanel" id="dc-tab-lyrics" aria-labelledby="dc-tab-btn-lyrics" hidden>${dcEmpty('lyrics', 'No song playing', 'Lyrics appear here when a track is on air.')}</div>
+            <div class="dc-panel" role="tabpanel" id="dc-tab-gigs" aria-labelledby="dc-tab-btn-gigs">${dcEmpty('gigs', 'Loading gigs', 'Fetching upcoming shows around Dublin.')}</div>
             <div class="dc-panel" role="tabpanel" id="dc-tab-culture" aria-labelledby="dc-tab-btn-culture" hidden>${dcEmpty('culture', 'Loading culture', 'Fetching today&rsquo;s Irish word, history and Dublin pick.')}</div>
         </div>
     </div>`;
@@ -553,6 +553,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         });
         window.__dcSelectTab = selectTab;
+        selectTab('gigs', false); // aba padrao: Gigs
     })();
 
     function dcLoadGigs(force) {

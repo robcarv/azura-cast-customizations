@@ -147,3 +147,6 @@
 ## v5.8 - Dec 2026
 - Card `#dc-extras` de volta ABAIXO do player em todas as larguras (removido o grid/coluna sticky >=1600px); cultura 3 colunas e gigs 2 colunas >=761px
 - Empty/loading states em `.dc-empty`, tag "Your artist" 9px, titulo de gig com clamp de 2 linhas
+
+## v5.9 - Dec 2026
+- Pagina publica abre com a aba **Gigs** selecionada por padrao (antes era Lyrics); Lyrics e Culture continuam no clique
