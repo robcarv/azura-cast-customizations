@@ -150,3 +150,6 @@
 
 ## v5.9 - Dec 2026
 - Pagina publica abre com a aba **Gigs** selecionada por padrao (antes era Lyrics); Lyrics e Culture continuam no clique
+
+## v5.10 - Jan 2027
+- Aba Gigs filtra `date >= hoje` no client (dcRenderGigs) — eventos de dias passados nunca aparecem mesmo com JSON publicado defasado

@@ -575,7 +575,10 @@ document.addEventListener('DOMContentLoaded', function() {
             .finally(() => { box.dataset.loading = '0'; });
     }
     function dcRenderGigs(box, items) {
-        if (!items || !items.length) { box.innerHTML = dcEmpty('gigs', 'No upcoming gigs listed', 'Check back soon for new shows.'); return; }
+        const now = new Date();
+        const today = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+        items = (items || []).filter(it => it && it.date && it.date >= today);
+        if (!items.length) { box.innerHTML = dcEmpty('gigs', 'No upcoming gigs listed', 'Check back soon for new shows.'); return; }
         const rows = items.slice(0, 8).map(it => {
             let day = '', mon = '';
             try {
